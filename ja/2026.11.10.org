@@ -1,0 +1,599 @@
+#+OPTIONS: ^:nil
+#+OPTIONS: html-postamble:nil
+#+OPTIONS: num:nil
+#+OPTIONS: toc:nil
+#+OPTIONS: author:nil
+#+HTML_HEAD: <style type="text/css">#table-of-contents h2 { display: none } .title { display: none } .authorname { text-align: right }</style>
+#+HTML_HEAD: <style type="text/css">.outline-2 {border-top: 1px solid black;}</style>
+#+TITLE: OCaml Weekly News
+[[file:2026.11.03.html][先週号]] [[file:index.html][上へ]] [[file:2026.11.17.html][次週号]]
+
+こんにちは
+
+2026年11月3日から10日までの週の OCaml Weekly News をお届けします。
+
+#+TOC: headlines 1
+
+
+* neocaml 0.11
+:PROPERTIES:
+:CUSTOM_ID: 1
+:END:
+Archive: https://discuss.ocaml.org/t/ann-neocaml-0-11/18709/1
+
+** Tim McGilchrist が発表しました
+
+
+neocaml は tree-sitter を利用した OCaml 用 Emacs メジャーモードです。新機能の追加と新しい tree-sitter グラマーの構築に向けて大規模な作業を行いました。@bbatsov が
+https://batsov.com/articles/2026/11/05/neocaml-0-11-oxcaml-indentation-styles-and-odoc/
+にて作業内容をわかりやすくまとめています。
+
+まだ使っていない方はぜひ neocaml をお試しください。新機能へのフィードバックをお待ちしています。ありがとうございます。
+      
+
+
+
+* OSEC-2026-30: OCaml ランタイム「エフェメロンのデータがまだ参照されているにもかかわらず解放される」
+:PROPERTIES:
+:CUSTOM_ID: 2
+:END:
+** Hannes Mehnert が発表しました
+
+
+皆さんへ、
+
+OCaml ランタイムに関する新しいセキュリティアドバイザリが公開されました。以下にアドバイザリの内容を記載します。また、
+https://github.com/ocaml/security-advisories および
+https://osv.dev/list?q=&ecosystem=opam
+でもご確認いただけます。
+
+OCaml 5 ではこの問題はすでに修正されています。
+
+よろしくお願いします。
+
+Hannes
+
+#+begin_example
+id: OSEC-2026-30
+modified:  "2026-11-06T12:30:00Z"
+published: "2026-11-06T12:30:00Z"
+severity: 
+"CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:L/VI:L/VA:H/SC:N/SI:N/SA:N/E:P"
+severity_score: "7 (High)"
+affected: "ocaml" {< "4.14.5"}
+events: [
+   [
+     git "https://github.com/ocaml/ocaml" [
+       [fixed "da301a20833b765e268d677fe693d29fe51793ad"]
+     ]
+   ]
+]
+credits: [
+   [reporter "Igor Santos-Grueiro"]
+   [coordinator "Hannes Mehnert"]
+   [remediation_reviewer "Florian Angeletti"]
+   [remediation_developer "Gabriel Scherer"]
+]
+cwe: [ CWE-416 ]
+#+end_example
+
+*キーが `Infix_tag` クロージャの場合、エフェメロンのデータがまだ参照されているにもかかわらず解放される*
+
+*** 概要
+
+OCaml 4.14.5 より前のバージョンにおいて、エフェメロンのキーが `Infix_tag` を持つクロージャ（相互再帰グループの中で最初以外の関数）である場合、マークフェーズはエフェメロンのデータを生存させません。ただし、キー自体は生存しています。クリーンフェーズではキーを生存として扱うため、データフィールドはそのまま残ります。その後、スイープフェーズがデータブロックを解放します。メジャーコレクション後、エフェメロンのデータフィールドは解放済みのブロックを指し続けます。
+
+これは、PR [[https://github.com/ocaml/ocaml/pull/9742][#9742]] が対処しなかった [[https://github.com/ocaml/ocaml/issues/7810][#7810]] の一部と考えられます。PR [[https://github.com/ocaml/ocaml/pull/9742][#9742]] はクリーンフェーズとマイナーコレクターを修正しましたが、`mark_ephe_aux` は変更しませんでした。
+
+CVSS スコアが高くなるのは以下の条件下に限られる点にご注意ください：
+- /アプリケーションがエフェメロンを使用している場合/
+- /かつ、アプリケーションがネットワーク越しにアクセス可能である場合/
+- /かつ、攻撃者がこのメモリ安全性の問題を攻撃チェーンとして悪用する方法を見つけられる場合/
+
+*** 再現方法
+
+#+begin_src ocaml
+[@@@alert "-old_ephemeron_api"]
+let infix n = let rec f () = n and g () = f () in g
+
+let build key n =
+   let e = Ephemeron.K1.create () in
+   let w = Weak.create 1 in
+   let d = ref n in
+   Ephemeron.K1.set_key e key;
+   Ephemeron.K1.set_data e d;
+   Weak.set w 0 (Some d);
+   (e, w)
+
+let run key =
+   let (e, w) = build key 1 in
+   Gc.full_major ();
+   Printf.printf "tag=%d weak=%b check_key=%b check_data=%b\n"
+     (Obj.tag (Obj.repr key)) (Weak.check w 0)
+     (Ephemeron.K1.check_key e) (Ephemeron.K1.check_data e);
+   ignore (Sys.opaque_identity key)
+
+let () =
+   if Sys.argv.(1) = "infix" then run (infix 1) else run (ref 1)
+#+end_src
+
+`Obj` はキーのタグを出力するためだけに使用しています。プログラムはコレクション後にデータを読み取りません。
+
+*** タイムライン
+
+- 2026-10-04: メールによる初回報告
+- 2026-10-09: 修正の開発とコミット
+- 2026-11-03: 修正のレビューとマージ
+- 2026-11-06: OCaml 4.14.5 リリース
+      
+
+
+
+* OSEC-2026-28: github.com/ocaml/ocaml.org: `/conferences/ocaml/**` におけるパストラバーサルによる未認証の任意ファイル読み取り
+:PROPERTIES:
+:CUSTOM_ID: 3
+:END:
+** Hannes Mehnert が発表しました
+
+
+皆さんへ、
+
+https://github.com/ocaml/ocaml.org のウェブサイトのソースコードに関する新しいセキュリティアドバイザリが公開されました。以下にアドバイザリの内容を記載します。また、
+https://github.com/ocaml/security-advisories および
+https://osv.dev/list?q=&ecosystem=opam
+でもご確認いただけます。
+
+システム管理者によると、ocaml.org サーバーは秘密情報を含まない Docker コンテナ内で実行されているとのことです。
+
+よろしくお願いします。
+
+Hannes
+
+#+begin_example
+id: OSEC-2026-28
+modified: "2026-11-06T13:30:00Z"
+published: "2026-11-06T13:30:00Z"
+severity: "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N"
+severity_score: "7.5 (High)"
+events: [
+   [
+     git "https://github.com/ocaml/ocaml.org" [
+       [fixed "6b08ea625214fddcdd03cf990c004bc2dd77c17a"]
+     ]
+   ]
+]
+credits: [
+   [reporter "Sahil Kushwaha"]
+   [coordinator "Hannes Mehnert"]
+   [remediation_developer "Cuihtlauac Alvarado"]
+]
+cwe: [ CWE-22 ]
+#+end_example
+
+*`/conferences/ocaml/**` におけるパストラバーサルによる未認証の任意ファイル読み取り*
+
+ocaml.org への `GET /conferences/ocaml/<path>` リクエストは、生のリクエストターゲットを `OCAMLORG_V2_PATH`（`/v2`）に連結し、`Dream.from_filesystem` で提供します。これは `Dream.static` が行うパス検証をバイパスしています。`..` セグメントを含む未認証リクエストにより `/v2` を脱出し、サーバープロセス（コンテナ内で `root` として実行）として任意のファイルを読み取ることができます。
+
+https://ocaml.org の本番デプロイは秘密情報を含まない専用 Docker コンテナ内にあるため、ソースコードに脆弱性は存在しますが、本番デプロイへの実際の影響はありませんでした。
+
+*** 影響を受けるコード
+
+`src/ocamlorg_web/lib/handler.ml:1544（コミット ocaml/ocaml.org@31249f2d69fcb243284d3a6a2b91c0a4963f25b5）`：
+
+#+begin_src ocaml
+let v2_asset req =
+   let</>? path =
+     try Some (Config.v2_path ^ Dream.target req) with _ -> None
+   in
+   let</>? () = if Sys.file_exists path then Some () else None in
+   Filename.(Dream.from_filesystem (dirname path) (basename path) req)
+#+end_src
+
+このルートは公開されています（`src/ocamlorg_web/lib/router.ml:186`）：
+
+#+begin_src ocaml
+Dream.get "/conferences/ocaml/**" Handler.v2_asset;
+#+end_src
+
+`Config.v2_path` は `OCAMLORG_V2_PATH` であり、本番イメージ（`Dockerfile:68`）では `/v2` に設定されています。`Dream.target` は受信したリクエストターゲットをそのまま返し、`.` や `..` のコンポーネントは拒否されません。
+
+*** タイムライン
+
+- 2026-10-31: https://github.com/ocaml/security-advisories 経由で報告
+- 2026-11-02: https://github.com/ocaml/ocaml.org/pull/3942 にて修正、ocaml.org にデプロイ
+      
+
+
+
+* OCaml 4.14.5 リリース
+:PROPERTIES:
+:CUSTOM_ID: 4
+:END:
+Archive: https://discuss.ocaml.org/t/ocaml-4-14-5-released/18733/1
+
+** octachron が発表しました
+
+
+Marie Skłodowska-Curie と Lise Meitner の誕生日を祝して、OCaml バージョン 4.14.5 のリリースをお知らせします。
+
+このリリースには、6 件のセキュリティ修正、パターンマッチングのコンパイル誤りの修正、および最新バージョンの macOS 向けの設定修正が含まれています。詳細は以下の変更履歴をご参照ください。
+
+以前の 4.14 バージョンの OCaml を使用している場合は、この新しいバージョンへの切り替えをお勧めします。
+
+*** OCaml 4.14 のアクティブメンテナンス終了の評価について
+
+重要なお知らせとして、2027年1月に、2027年1月から6月の間に 4.14 ブランチのアクティブメンテナンスを停止することが妥当かどうかの評価を開始します。これは、4.14 のメンテナンスが年々困難になっていることを考慮したものです。
+
+この評価で重大な問題が見つからなければ、2027年6月から2027年末の間に OCaml 4.14 のアクティブメンテナンスを停止する予定です。OCaml 4.14 は引き続き利用可能であり、ベストエフォートベースで新しい OS や C コンパイラとの互換性を維持するよう努めます。
+
+それまでの間、[[https://github.com/ocaml/ocaml/issues][OCaml issue tracker]] へのバグ報告をお気軽にどうぞ。
+
+Happy hacking,
+Florian Angeletti（OCaml チームを代表して）
+
+
+*** インストール手順
+
+ベースコンパイラは以下のコマンドで opam スイッチとしてインストールできます：
+
+    opam update
+    opam switch create 4.14.5
+
+リリース候補のソースコードは以下からも直接入手できます：
+- [[https://github.com/ocaml/ocaml/archive/4.14.5.tar.gz][GitHub]]
+- [[https://caml.inria.fr/pub/distrib/ocaml-4.14/ocaml-4.14.5.tar.gz][Inria archive]]
+
+
+*** OCaml 4.14.5 の変更点（2026年11月6日）
+**** バグ修正：
+
+- [[https://github.com/ocaml/ocaml/issues/15019][15019]], [[https://github.com/ocaml/ocaml/issues/15030][15030]], [[https://osv.dev/vulnerability/OSEC-2026-18][OSEC-2026-18]]: `Marshal.from_{string,bytes}`: 総データ長の計算におけるオーバーフローを防止。
+  (Xavier Leroy、Akshay Singh による報告、Nicolás Ojeda Bär と Antonin Décimo によるレビュー)
+
+- [[https://github.com/ocaml/ocaml/issues/15113][15113]], [[https://osv.dev/vulnerability/OSEC-2026-21][OSEC-2026-21]]: `Str.string_partial_match`: キャプチャされたグループが有効であることを確認。
+  (Xavier Leroy、Nicolás Ojeda Bär と Edwin Török によるレビュー)
+
+- [[https://github.com/ocaml/ocaml/issues/15112][15112]], [[https://osv.dev/vulnerability/OSEC-2026-22][OSEC-2026-22]]: `Unix.map_file`: データサイズ計算時のオーバーフローを防止。
+  (Xavier Leroy と Nicolás Ojeda Bär、Nicolás Ojeda Bär と Edwin Török によるレビュー)
+
+- [[https://github.com/ocaml/ocaml/issues/15115][15115]], [[https://osv.dev/vulnerability/OSEC-2026-23][OSEC-2026-23]]: アンマーシャリング（`Marshal.from_{channel,string,bytes}`）の複数の問題を修正。
+  (Xavier Leroy、Nicolás Ojeda Bär によるレビュー)
+
+- [[https://github.com/ocaml/ocaml/issues/15133][15133]], [[https://osv.dev/vulnerability/OSEC-2026-24][OSEC 2026-24]]: Windows でのコマンドクォート処理における複数の問題を修正。
+  (Xavier Leroy と Nicolás Ojeda Bär、Nicolás Ojeda Bär によるレビュー)
+
+- [[https://github.com/ocaml/ocaml/issues/15233][15233]], [[https://osv.dev/vulnerability/OSEC-2026-30][OSEC-2026-30]]: エフェメロンのマーキングが Infix ポインタを辿るように修正。
+  (Gabriel Scherer、Florian Angeletti によるレビュー)
+
+- [[https://github.com/ocaml/ocaml/issues/15185][15185]], [[https://github.com/ocaml/ocaml/issues/15187][15187]]: 即値範囲と冗長なパターンの特定の組み合わせにおけるパターンマッチングのコンパイル誤りを修正。
+  (Gabriel Scherer、Alperer Keleş による報告、Vincent Laviron と Florian Angeletti によるレビュー)
+
+- [[https://github.com/ocaml/ocaml/issues/15067][15067]], [[https://github.com/ocaml/ocaml/issues/15071][15071]]: macOS の将来バージョンで利用可能な関数の検出を修正。
+  (Antonin Décimo、Nicolás Ojeda Bär と Damien Doligez によるレビュー)
+
+
+**** 内部ツール：
+
+- [[https://github.com/ocaml/ocaml/issues/11100][11100]]: 失敗したテストが「予期しないエラー」としてカウントされないよう ocamltest を修正。
+  (Damien Doligez、Sébastien Hinderer によるレビュー)
+      
+
+
+
+* rocq-typescript-extraction（実験的）：Rocq の定義を TypeScript ES モジュールに抽出する
+:PROPERTIES:
+:CUSTOM_ID: 5
+:END:
+Archive: https://discuss.ocaml.org/t/ann-rocq-typescript-extraction-experimental-extract-rocq-definitions-to-typescript-es-modules/18734/1
+
+** Sora Morimoto が発表しました
+
+
+Rocq の定義を TypeScript ES モジュールに抽出する Rocq プラグイン、**rocq-typescript-extraction** の実験的プレビューを共有できることを嬉しく思います。
+
+*** これは何ですか？
+
+Rocq（旧称 Coq）は OCaml、Haskell、Scheme への抽出を長くサポートしてきました。このプラグインは TypeScript バックエンドを追加し、TypeScript/JavaScript コードから直接インポートして使用できるクリーンな ES モジュールを生成します。
+
+生成されるコードは消去可能な TypeScript 構文（`namespace`、`enum`、`declare`、`as const` 以外の型アサーションを使用しない）を使用し、厳格な TypeScript 設定（`--strict --isolatedModules --verbatimModuleSyntax --erasableSyntaxOnly`）のもとでチェックされます。型ストリッピングを使用した Bun または Node で実行することを想定しています。
+
+*** 主な機能
+
+- 帰納型（`tag` プロパティを持つ判別共用体として）、レコード（`readonly` プロパティを持つインターフェースとして）、再帰関数、モジュール、functor
+- 標準整数（`nat`、`positive`、`N`、`Z`）を JavaScript の `number` または `bigint` にマッピングする Number および BigInt プリセット
+- 再帰関数（相互再帰を含む多数のもの）は、深い入力での JavaScript コールスタック制限を回避するため、明示的なスタックを使用したループに変換
+- 既存の TypeScript 型や実装にマッピングするためのカスタム抽出ディレクティブ（`Extract Inductive`、`Extract Constant` など）
+- 個別抽出（相対インポートを使用したライブラリごとのファイル）または単一ファイル抽出
+
+抽出はパフォーマンスを重視して設計されています。リポジトリには（`bench/` 以下に）ベンチマークが含まれており、幅広いワークロード（ソート、永続データ構造、算術演算、fiat-crypto の暗号プリミティブなど）にわたって、抽出されたコードと手書きの JavaScript/TypeScript 実装を比較しています。特に JavaScript の安全な整数範囲に収まる値に Number プリセットを使用した場合、抽出されたコードが丁寧に書かれた手書きの実装に比べて大幅にパフォーマンスが劣らないことを目標としています。
+
+**** 最小限の例
+
+以下を `Tree.v` として保存します：
+
+#+begin_src coq
+From TypeScriptExtraction Require Import Number.
+
+Inductive tree (A : Type) := Leaf | Node (l : tree A) (x : A) (r : tree A).
+Arguments Leaf {A}.
+Arguments Node {A}.
+
+Fixpoint size {A} (t : tree A) : nat :=
+  match t with Leaf => 0 | Node l _ r => S (size l + size r) end.
+
+TypeScript Extraction "tree.ts" size.
+#+end_src
+
+コンパイルします：
+
+#+begin_example
+opam exec -- rocq compile Tree.v
+#+end_example
+
+次に、生成されたモジュールを TypeScript から使用します：
+
+#+begin_src js
+import type { Tree } from "./tree.ts";
+import { leaf, node, size } from "./tree.ts";
+
+const t: Tree<string> = node(leaf, "a", node(leaf, "b", leaf));
+size(t); // 2
+#+end_src
+
+正確な `bigint` 演算には `From TypeScriptExtraction Require Import BigInt.` を使用してください。
+
+**** Zod による境界の保護
+
+生成される型は通常の TypeScript インターフェースであるため、Zod などのランタイムバリデーターと組み合わせて、信頼できない境界（JSON、ネットワーク、ユーザー入力など）で不変条件を強制することができます。
+
+Rocq：
+
+#+begin_src coq
+From TypeScriptExtraction Require Import Number.
+
+Record point := { px : nat; py : nat }.
+
+Definition swap (p : point) : point := {| px := py p; py := px p |}.
+
+TypeScript Extraction "point.ts" swap.
+#+end_src
+
+抽出された TypeScript（`point.ts`）：
+
+#+begin_src js
+export interface Point {
+  readonly px: number;
+  readonly py: number;
+}
+
+export const swap = (p: Point): Point => ({ px: p.py, py: p.px });
+#+end_src
+
+Zod との使用例：
+
+#+begin_src js
+import * as z from "zod";
+
+import { swap } from "./point";
+import type { Point } from "./point";
+
+const PointSchema = z.toZod<Point>()(
+  z
+    .strictObject({
+      px: z.number(),
+      py: z.number(),
+    })
+    .readonly()
+);
+
+const untrustedJson = {
+  px: 100,
+  py: 200,
+};
+
+const point = PointSchema.parse(untrustedJson);
+const result = swap(point);
+
+console.log(JSON.stringify(untrustedJson, null, 2));
+console.log(JSON.stringify(result, null, 2));
+#+end_src
+
+これにより、信頼できる計算コア（抽出された `swap`）と境界検証を分離することができます。
+
+また、ワークフローを実演した短い説明動画（Rocq でステートマシンの定義と性質の証明を行い、それを抽出して React の `useReducer` で直接使用する）も公開されています：
+
+https://x.com/smorimoto/status/2118570731990876210
+
+*** 制限事項と現在の状態（実験的）
+
+これは実験的なものです。プロジェクトで使用する前に、リポジトリのドキュメントで制限事項をよくお読みください：
+
+- [[https://github.com/smorimoto/rocq-typescript-extraction/blob/main/docs/encoding.md][TypeScript リファレンス]]（生成される API、データ表現、および制限事項）
+- [[https://github.com/smorimoto/rocq-typescript-extraction/blob/main/docs/extraction.md][抽出ガイド]]
+
+*** ドキュメント
+
+- [[https://github.com/smorimoto/rocq-typescript-extraction][README]]（クイックスタート）
+- [[https://github.com/smorimoto/rocq-typescript-extraction/blob/main/docs/extraction.md][抽出ガイド]]
+- [[https://github.com/smorimoto/rocq-typescript-extraction/blob/main/docs/encoding.md][TypeScript リファレンス]]
+- [[https://github.com/smorimoto/rocq-typescript-extraction/blob/main/CONTRIBUTING.md][コントリビューション]]（ベンチマーク含む）
+
+ソース：https://github.com/smorimoto/rocq-typescript-extraction
+
+フィードバック、バグ報告、コントリビューションを歓迎します。
+      
+
+
+
+* カバレッジツール Bisect_ppx が ocaml-ppx へ移管
+:PROPERTIES:
+:CUSTOM_ID: 6
+:END:
+Archive: https://discuss.ocaml.org/t/bisect-ppx-the-coverage-tool-moving-to-ocaml-ppx/18752/1
+
+** Anton Bachin が発表しました
+
+
+コミュニティの皆さんへ！
+
+カバレッジツールの Bisect_ppx は、今後 Nathan Rebours と ocaml-ppx チームによってメンテナンスされ、以下の ocaml-ppx org に移管されます：
+
+https://github.com/ocaml-ppx/bisect_ppx
+
+ocaml-ppx はすでに Bisect の主要な依存関係である ppxlib のホームであり、Bisect 自身のテストスイート全体でノーマライズに使用されている ocamlformat のホームでもあります。Bisect は常に両者と同期を保つ必要があります。
+
+プロジェクトの原著者である Xavier Clerc、Xavier Clerc の後を継いでメンテナンスを担当した Leonid Rozenberg、そして長年にわたる全てのコントリビューターに感謝します！
+
+Happy testing!
+
+https://raw.githubusercontent.com/ocaml-ppx/bisect_ppx/master/doc/sample.gif
+      
+
+
+
+* ブログ記事：AST から CST へ
+:PROPERTIES:
+:CUSTOM_ID: 7
+:END:
+Archive: https://discuss.ocaml.org/t/blog-post-from-ast-to-cst/18755/1
+
+** Nicolas Ojeda Bar が発表しました
+
+
+コミュニティの皆さんへ、
+
+最近 LexiFi では、自社開発言語のパーサーを再設計し、AST（抽象構文木）ではなく CST（具体構文木）を生成するようにしました。目的は CST をプリティプリンターの基盤として使用することです。
+
+CST アプローチについては原則として知っていましたが、実際の言語で実装されているのを見たことがなかったため、プロジェクトを始めた当初はどれほどうまくいくか完全には確信が持てませんでした。
+
+プロジェクトが成功した今、設計上の選択肢や学んだ教訓を共有するため、短いブログ記事を書きました。コミュニティの他の方々にも役立てていただければ幸いです。
+
+https://www.lexifi.com/blog/ocaml/template-language-cst/
+
+よろしくお願いします。  
+Nicolas
+      
+
+
+
+* OCamlPro にて Senior OCaml エンジニア / テックリード – Elpe オープンソースツール（SuperSafe プロジェクト）募集
+:PROPERTIES:
+:CUSTOM_ID: 8
+:END:
+Archive: https://discuss.ocaml.org/t/job-senior-ocaml-engineer-tech-lead-elpe-open-source-tool-supersafe-project-at-ocamlpro/18756/1
+
+** OCamlPro が発表しました
+
+
+**勤務地：** パリ 6区またはジフ＝シュル＝イヴェット、週最大2日リモート可
+
+**契約形態：** 3年間の有期雇用または無期雇用（CDI）
+
+**給与：** 経験に応じた競争力のある水準
+
+OCamlPro では、欧州研究・イノベーションプロジェクト **SuperSafe** のフレームワーク内で、Pierre-Etienne Meunier が開発した Nix の代替・競合オープンソースツール **Elpe** の開発を主導する **Senior OCaml エンジニア / テックリード** を募集しています。
+
+これは主に3年間にわたるキーとなる技術リーダーシップのポジションであり、オープンソースへの貢献、チームのコーディネーション、開発者アドボカシー、そして会社全体への横断的な貢献を組み合わせた役割です。
+
+*** プロジェクトについて：Elpe & SuperSafe
+
+**SuperSafe** は高信頼ソフトウェアのセキュリティと安全性に焦点を当てた欧州共同イニシアチブです（https://super-stack.eu/ を参照）。このコンソーシアム内で、**Elpe** はセキュリティに敏感なプロジェクトにおいて Nix と NixPkgs を置き換えるために設計されたオープンソースツールです。ソースコードは Rust（サーバー）と OCaml（クライアント）で書かれており、こちらから入手できます：https://nest.pijul.com/pmeunier/elpe/tree。SuperSafe プロジェクト内での私たちの目標は、現在の Elpe のプロトタイプをロバストで移植性が高く強力なツールに変革し、欧州でユーザーとコントリビューターのコミュニティを構築し、Elpe を中心とした OCamlPro の商業的提供を発展させることです。
+
+あなたは欧州プロジェクトのロードマップに沿って Elpe の技術的ビジョンとハンズオン実装をリードし、欧州各地の外部パートナーや OCamlPro 内の専任プロジェクトマネージャー、複数のエンジニアと密接に協力することになります。
+
+*** 業務内容
+
+- **Elpe の開発リード（約60〜70%）：**
+  * Elpe の技術アーキテクチャ、コード品質、リリースサイクルを主導する。
+  * 開発者チーム（社内エンジニアと外部オープンソースコントリビューター）のメンタリングとコーディネーション。
+  * 専任プロジェクトマネージャーと密接に協力し、欧州 SuperSafe コンソーシアムのマイルストーンと成果物を整合させる。
+- **コミュニティアドボカシー & エバンジェリズム（約10〜15%）：**
+  * 主要なオープンソース・開発者カンファレンス（FOSDEM、Open Source Experience / OSXP、サイバーイベントなど）でプロジェクトを代表する。
+  * より広いソフトウェア安全・セキュリティコミュニティへの関与（ブログ記事の執筆、RFC、ドキュメント作成、Issue への回答）。
+- **社内貢献（約15〜20%）：**
+  * R&D の成果と商業・製品チームを橋渡しする（プレセールス、RFP、製品デモの技術的専門知識を提供）。
+  * OCamlPro の全般的な技術ロードマップと横断的エンジニアリングイニシアチブへの貢献。
+
+*** 求める人材
+
+- **OCaml および Rust の豊富な経験：** OCaml でロバストでメンテナブルなシステムや開発者ツールを構築した実際の経験、および Rust の実務知識。
+- **技術リーダーシップ：** コードレビューのリード、複雑なコードベースのアーキテクト設計、ジュニア・ミドルエンジニアのメンタリングの経験。
+- **オープンソースマインド：** 最新のバージョン管理ワークフロー（Git/GitLab/GitHub、Pijul への関心）とオープンソースの実践（CI/CD、Issue トリアージ、RFC プロセス、ドキュメント作成）への精通。
+- **コミュニケーション & コラボレーション：**
+  * コンソーシアムミーティングやカンファレンスでの公演のための流暢な英語（読み書き・会話）。
+  * OCamlPro 内でのコラボレーションのための流暢なフランス語（読み書き・会話）。
+  * 深い技術的概念を非技術的なステークホルダー（営業チーム、クライアント、プロジェクトパートナー）に伝える能力。
+- **あると望ましいスキル：**
+  * Nix、Nixpkgs、Guix、またはビルドシステム・パッケージマネージャー全般の実践的な知識。
+  * 静的解析、形式手法、コンパイラ設計、またはセキュリティツールの知識。
+  * EU 資金による研究プロジェクト（Horizon Europe など）での実務経験。
+  * OCaml エコシステムへの積極的な関与（opam パッケージ、コンパイラへの貢献、ツーリングなど）。
+
+*** 提供する待遇
+
+- 戦略的かつ注目度の高い欧州オープンソースイニシアチブへの直接的な貢献。
+- 正確さ、型付き関数型プログラミング、オープンスタンダードを重視するエンジニアリング文化。
+- カンファレンス（FOSDEM、OSXP など）への参加予算と出張サポート。
+
+*** 応募方法
+
+GitHub/GitLab プロフィールまたは最近の OCaml/Rust プロジェクトへのリンクと共に、件名 [Senior OCaml Lead - Elpe] で **contact@ocamlpro.com** に履歴書をお送りください。
+
+応募前にご質問があれば、Discuss の DM でお気軽にお問い合わせください！
+      
+
+
+
+* Alcotest 1.10 および dune-release 2.3 リリース
+:PROPERTIES:
+:CUSTOM_ID: 9
+:END:
+Archive: https://discuss.ocaml.org/t/ann-release-of-alcotest-1-10-and-dune-release-2-3/18763/1
+
+** Thomas Gazagnaire が発表しました
+
+
+皆さんこんにちは、
+
+`alcotest 1.10.0` と `dune-release 2.3.0` の（まもなくの）リリースをお知らせします。これらのリリースには両プロジェクトの何年分もの積み残し作業が含まれており、ようやくリリースできることをとても嬉しく思います！
+
+以下のコマンドでお試しいただけます：
+
+#+begin_example
+opam install dune-release.2.3.0
+
+# https://github.com/ocaml/opam-repository/pull/31135
+opam pin add alcotest.1.10.0 --dev
+#+end_example
+
+各リリースページに記載されている [[https://github.com/mirage/alcotest/releases/tag/1.10.0][24名の alcotest コントリビューター]] と [[https://github.com/tarides/dune-release/releases/tag/2.3.0][13名の dune-release コントリビューター]] に特に感謝します。
+
+主なハイライトを以下に示します：
+
+- *dune-release* が Windows で動作するようになりました（少なくとも `distrib` と `check` が動作し、CI でテストされています）。これは @emillon が 2021年に始めた作業を完成させたもので、リリースアーカイブ生成時に `.gitattributes` の除外設定に従うようになりました（@jjb に感謝）！
+- *alcotest* には長く要望されていた機能がいくつか追加されました：
+  - テストを書くためのコンビネーター群：`suite`、`test`、そして... `group`！ そう、**ネストされたテストが破壊的な API 変更なしに可能になりました**（@CraigFe の初期 RFC から、@yawaramin と @mjambon からの API 意見を取り入れた実装）。
+  - 失敗したテストすべてでテストのファイルと行番号が表示されるようになりました（@dbuenzli の [[https://erratique.ch/software/b0/doc/B0_testing/index.html][B0_testing]] に触発されたもの）。
+  - テストスイートにタグを付けられるようになりました（コマンドラインでフィルタリング可能）。これにより、既存の `quick` / `slow` という任意の区別が拡張されます（@CraigFe の RFC にも含まれていましたが、後方互換性を維持するため最終的な実装と API はかなり異なります）。
+  - JUnit XML ファイルを生成するオプトインモード。変更なしのテストスイートで利用可能（CI 環境で `ALCOTEST_JUNIT=1` を設定するだけ）（@Khady の [[https://github.com/Khady/ocaml-junit][junit_alcotest]] のアイデアに触発されたもの）。
+  - wasm_of_ocaml サポート（@hhugo と @mefyl による）。
+
+いくつかの破壊的変更があります：Alcotest は OCaml 4.14 以上を必要とするようになり、（プラグインなどで）拡張するコードに影響がありますが、ほとんどのユーザーにとって変更はかなり透過的なはずです。おかしな動作は不具合です！報告してください！
+
+タグと JUnit レポートを使ったフレーキーなテストのより良い対処方法の例を含む詳細は、[[https://gazagnaire.org/blog/2026-11-09-alcotest-dune-release.html][私のブログ]]をご覧ください。
+      
+
+
+
+* 過去の CWN
+:PROPERTIES:
+:UNNUMBERED: t
+:END:
+
+CWN を見逃した場合は、[[mailto:alan.schmitt@polytechnique.org][メッセージを送っていただければ]]メールでお送りします。また、[[https://ocaml.jp/cwn-ja/][アーカイブ]]や[[https://ocaml.jp/cwn-ja/cwn.rss][RSS フィード]]もご覧いただけます。
+
+毎週メールで受け取りたい場合は、[[https://sympa.inria.fr/sympa/info/caml-list][caml-list]] を購読してください。
+
+#+BEGIN_authorname
+[[https://alan.petitepomme.net/][Alan Schmitt]]
+#+END_authorname
