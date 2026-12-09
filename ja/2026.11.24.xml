@@ -1,0 +1,232 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<cwn>
+  <cwn_head>
+    <cwn_date>2026.11.24</cwn_date>
+    <cwn_prev>2026.11.17</cwn_prev>
+    <cwn_next>2026.12.01</cwn_next>
+    <cwn_date_text>2026年11月17日から24日まで</cwn_date_text>
+  </cwn_head>
+  <cwn_body>
+    <cwn_entry>
+      <cwn_title>console: OCaml の CLI ツールを美しく見せる！</cwn_title>
+      <cwn_url>https://discuss.ocaml.org/t/ann-console-making-ocaml-cli-tools-look-good/18671/8</cwn_url>
+      <cwn_who>このスレッドを引き継いで、Thomas Gazagnaire が発表しました</cwn_who>
+      <cwn_what>
+[console 0.10.1](https://github.com/samoht/ocaml-console) の（[まもなく公開される](https://github.com/ocaml/opam-repository/pull/31281)）リリースをお知らせします。
+
+Console は、美しい動的 CLI 出力を設計するためのライブラリです。ツリー、テーブル、プログレスバー、タスク、プロンプトなど、スタイルを自由に設定して組み合わせられるアクティブウィジェットの小さなコレクションを備えています。Python の [Rich](https://github.com/textualize/rich) や Rust の [indicatif](https://docs.rs/indicatif/latest/indicatif/) に精神的に近いものを目指しています。
+
+今回のリリースはいくつかのバグ修正を含みますが、主にサポートプラットフォームの拡大に焦点を当てています：
+
+- 新しいパッケージ ~console-lwt~ により、~eio~ の代わりに ~Lwt~ を使って全く同じウィジェットを実行できるようになりました。これにより、新しいバックエンドを定義するための API が整理され、現在では[よりシンプルで明確に定義](https://github.com/samoht/ocaml-console/blob/main/lib/driver/console_driver.mli)されています。
+- テーマの適用が容易になりました：新しい ~Theme.set_program~ 関数でプログラム全体のテーマを変更でき、~console.cli~ では異なるテーマを簡単に試せる再利用可能な ~--theme~ CLI パラメータを定義しています。
+- Tasks および Display ウィジェットが、パフォーマンスへの影響を最小限に抑えながら透過的な API でマルチドメインプログラムでも適切に動作するようになりました。出力はドメインごとにキューに入れられ、適切なドメインにルーティングされます（フラッド時はドロップされます）。
+- Windows が公式サポートターゲットになりました。現時点では CI でテストスイートが全て通っていますが、Windows での実際のユーザーからのポジティブ・ネガティブ両方の報告を大歓迎します！次のリリースでさらなるサポート改善を予定しています。
+- Console 0.10.1 は OxCaml でコンパイル・実行でき、CI でテストされています。
+
+完全な変更ログはこちら：
+- https://github.com/samoht/ocaml-console/blob/0.10.0/CHANGES.md
+- https://github.com/samoht/ocaml-console/blob/0.10.1/CHANGES.md
+      </cwn_what>
+    </cwn_entry>
+    <cwn_entry>
+      <cwn_title>ocaml-emcc 1.0: OCaml プログラムとその C スタブを WebAssembly へ</cwn_title>
+      <cwn_url>https://discuss.ocaml.org/t/ann-ocaml-emcc-1-0-ocaml-programs-and-their-c-stubs-to-webassembly/18887/1</cwn_url>
+      <cwn_who>Réda Boudrouss が発表しました</cwn_who>
+      <cwn_what>
+皆さん、こんにちは。
+
+1ヶ月前にこちらで [ocaml-emcc を発表しました](https://discuss.ocaml.org/t/ann-ocaml-emcc-compile-ocaml-programs-with-their-c-stubs-to-webassembly/18649)。これは OCaml プログラムを *C スタブと一緒に* emscripten を使って WebAssembly にコンパイルするツールです。FFI を多用するライブラリ（zarith/gmp、camlidl、ctypes バインディングなど）を、スタブを JavaScript で書き直すことなく node、ブラウザ、WASI ホストで動作させられます。バージョン 1.0 が opam に公開され、最初の投稿から多くの変更がありました。
+
+https://github.com/rboudrouss/ocaml-emcc
+
+*** 遅くなくなりました
+
+最初のバージョンはバイトコードをインタープリタ上で実行していたため、js_of_ocaml や wasm_of_ocaml よりもはるかに遅いものでした。1.0 では、デフォルトとして [c_of_ocaml](https://github.com/rboudrouss/C_of_ocaml)（C バックエンドを持つ js_of_ocaml のフォーク）でバイトコードを C にコンパイルします。emcc がその C とスタブを一緒にコンパイルします。結果は wasm_of_ocaml とほぼ同等の速度で動作し、インタープリタモードより 2〜8 倍小さいモジュールになります。js_of_ocaml のコンパイラがここでの主要な作業のほとんどを担っているため、Ocsigen チームに多大な感謝を申し上げます。インタープリタは ~--interpreted~ フラグで引き続き利用できます（例えば OCaml 4.08 から 4.13 向けなど）。
+
+*** ocaml-emcc で構築されたもの
+
+2 つの大きなプロジェクトがこれで何が可能になるかを示しています：
+
+- *[rocq-web](https://rocq.rboud.com/)* （[ソース](https://github.com/rboudrouss/rocq-web)）：Rocq prover とその言語サーバー coq-lsp が完全にブラウザ上で動作します。ゴール、診断、定義へのジャンプ、マルチファイルプロジェクトを備えた IDE を提供し、OCaml プラグインがオンデマンドで読み込まれる 57 のライブラリ（Stdlib、Mathematical Components、Iris、Equations、MetaRocq...）が利用できます。
+- *[Mopsa in the browser](https://mopsa.rboud.com/)* （[ソース](https://github.com/rboudrouss/mopsa-emcc)）：ocaml-emcc はこちらから始まりました。[Mopsa](https://gitlab.com/mopsa/mopsa-analyzer) は C および Python プログラムの静的解析器です。その C フロントエンドは libclang に依存し、数値ドメインは Apron、GMP、MPFR に依存しています。これら全て（Clang/LLVM を含む）が wasm にコンパイルされ、クライアントサイドで動作します。
+
+*** インストール
+
+#+begin_src shell
+opam install ocaml-emcc
+source /path/to/emsdk/emsdk_env.sh   # emcc in PATH
+# c_of_ocaml は opam にはまだありません。ビルド方法は README のクイックスタートを参照してください
+ocaml-emcc build main.js             # dune プロジェクト内で
+node main.js                         # または main.js をウェブページで読み込む
+#+end_src
+
+*** 最初のアナウンス以降の新機能
+
+- *OCaml 5*：エフェクトハンドラ対応。~--threads~ フラグにより、~Thread~ と ~Domain~ が実スレッド・ドメインとなり、並列実行されます（node、クロスオリジン分離ページ、wasmer など）。
+- *wasm64*（~--target wasm64~）：ネイティブ 64 ビットセマンティクスそのもの（node 24、最新の Chrome および Firefox）。
+- *js_of_ocaml のライブラリ*（~Js~、~Dom_html~、ppx、js_of_ocaml-lwt、Brr）がそのままビルドでき、1 つのプログラムが DOM と C スタブの両方を使用できます。（ただし OCaml と JavaScript 間の呼び出しは js_of_ocaml や wasm_of_ocaml より大幅に遅いことに注意してください）
+- *プラグイン*のランタイムロード：コンパイルモードでは ~Emcc_dynlink.load_url~、インタープリタモードでは OCaml 標準の ~Dynlink~ で ~.cma~ ファイルを使い、必要な時だけ個別にコンパイル・フェッチされます。
+- *ブラウザでの深い再帰*：スタックが小さいブラウザでも ~--jspi~ や ~--cps-stack~ で対応。
+- *追加ターゲット*：ソケット付き WASIX（~--wasix~、wasmer）、および [owi](https://github.com/OCamlPro/owi) を使ったシンボリック実行用モジュール（~--owi~）。（owi のシンボリック実行サポートはまだ実験的であり、[この PR](https://github.com/OCamlPro/owi/pull/1142) が必要です）
+- *約100の組み込みレシピ*（gmp、OpenSSL、cairo、ffmpeg、sdl2、raylib、ncurses など）。プロジェクトは独自のレシピを追加でき、依存関係の OCaml コードにパッチを当てることもできます。（上記の両プロジェクトがアップストリームをフォークせずにパッチを適用している方法です）
+
+以前と同様に、C スタブを持つパッケージでビルドが失敗した場合の報告を大歓迎します。新機能の提案もお気軽にどうぞ。
+      </cwn_what>
+    </cwn_entry>
+    <cwn_entry>
+      <cwn_title>ochre: OCaml 向けシンタックスハイライター</cwn_title>
+      <cwn_url>https://discuss.ocaml.org/t/ann-ochre-a-syntax-highlighter-for-ocaml/18893/1</cwn_url>
+      <cwn_who>David Sancho が発表しました</cwn_who>
+      <cwn_what>
+ochre（https://github.com/davesnx/ochre）の最初のリリースをお知らせします。これは [Shiki](https://shiki.style/) にインスパイアされた OCaml 向けシンタックスハイライターです。
+
+OCaml にはこのようなものが存在せず、自分自身に必要だと感じました。ドキュメントのハイライトはしばしば不正確で、odoc は 2022 年版の highlight.js バンドル（11.7.0）を使ってブラウザでコードブロックに色を付けており、その OCaml および Reason のグラマーはいくつかの正規表現で構成されていて問題があります。また ocaml.org ウェブサイトにはシンタックスハイライトがありません。
+
+ochre は VS Code と同じ TextMate グラマーを使用しているため、これらを正確に処理します。
+
+#+attr_html: :width 80%
+https://us1.discourse-cdn.com/flex020/uploads/ocaml/original/2X/b/b521c2fde4d1bb75ae424ad80387c782e4d9eda3.gif
+
+LaTeX バックエンドも追加しました。これでそちらでもカラーのスニペットがない言い訳はなくなります！
+
+ochre ocaml file.ml --format latex --theme tokyonight > file.tex
+
+いくつかのテーマを使った[レンダリングされた PDF](https://davesnx.github.io/ochre/examples/latex-preview.pdf) もご覧ください。
+
+---
+
+CLI としても、ライブラリとしても使用できます：
+#+begin_src ocaml
+let theme = Ochre.Theme.nord in
+let highlighter = Ochre.load_from_files_exn ["path/to/ocaml.tmLanguage.json"] in
+let source_code = "..." in
+let html = Ochre.to_html highlighter ~theme ~lang:"ocaml" source_code
+#+end_src
+
+試してみて問題を見つけた場合はお知らせください！
+
+ありがとうございます
+      </cwn_what>
+      <cwn_who>Patrick Ferris が追記しました</cwn_who>
+      <cwn_what>
+#+begin_quote
+OCaml にはこのようなものが存在せず
+#+end_quote
+
+これは正確ではありません。私は過去4年間 [hilite](https://github.com/patricoferris/hilite) を公開しており、当初から VSCode などの TextMate グラマーを使用しています。実際、[ocaml.org でシンタックスハイライトを検索](https://ocaml.org/packages/search?q=syntax+highlighting)すると、最初に表示されます。OCaml.org のシンタックスハイライトを支えているのはこれです。
+      </cwn_what>
+    </cwn_entry>
+    <cwn_entry>
+      <cwn_title>Alice の最初のリリースを発表：OCaml のラジカルなビルドシステム</cwn_title>
+      <cwn_url>https://discuss.ocaml.org/t/announcing-the-first-release-of-alice-a-radical-ocaml-build-system/17472/46</cwn_url>
+      <cwn_who>このスレッドを引き継いで、Steve Sherratt が発表しました</cwn_who>
+      <cwn_what>
+Alice v0.6.0 のリリースをお知らせします。今回はコンフィグスクリプト、バイトコードプログラムのコンパイル、C と OCaml が混在するパッケージのビルド、~Unix~ や ~Str~ などの標準ライブラリからのモジュールへのアクセスが追加されました。詳細は[こちら](https://www.alicecaml.org/blog/alice-v0-6-0/)をご覧ください。
+      </cwn_what>
+    </cwn_entry>
+    <cwn_entry>
+      <cwn_title>Opam-repository: 新しい PR チェック ~opam-review~</cwn_title>
+      <cwn_url>https://discuss.ocaml.org/t/opam-repository-new-pr-check-opam-review/18895/1</cwn_url>
+      <cwn_who>Hannes Mehnert が発表しました</cwn_who>
+      <cwn_what>
+皆さんへ、
+
+1週間前から ocaml/opam-repository に新しい GitHub action が追加されました：[opam-review](https://github.com/hannesm/opam-review)。これは（新規または変更された）opam ファイルについて、単独でもまた opam-repository のコンテキストでもいくつかのチェックを行います。チェック内容は[ポリシー](https://github.com/ocaml/opam-repository/tree/master/governance/policies)に基づいており、また10年以上のプルリクエストで観察された問題からも指針を得ています。
+
+~opam-review~ action は各 PR にコメントを投稿します。目的は、提出された PR がポリシーに準拠しているかどうかを opam-repository メンテナーが確認するのを助けること、そして PR 作者に迅速なフィードバックを提供して細かい問題をすぐに修正できるようにすることです。
+
+実装されているチェックには以下が含まれます：
+- 提出された opam ファイルのいずれかのバージョンに ~v~ プレフィックスがある場合、新しい提出に ~v~ プレフィックスがない場合は警告（https://github.com/ocaml/opam-repository/pull/31105）
+- 新しいパッケージは "ocaml" プレフィックスおよびサフィックスを避けるべき
+- パッケージソースへの変更（アーカイブや extra-sources のチェックサムの変更、extra-sources の追加や削除は禁止）
+- ~x-maintenance-intent~ フィールドがない場合は警告、パースエラーの場合はエラー
+- ~repo~ ファイルのチェック（https://github.com/ocaml/opam-repository/pull/26065）
+- ライセンスの存在確認と SPDX 準拠の確認
+- 改行コードを統一（キャリッジリターンを禁止）https://github.com/ocaml/opam-repository/pull/30223
+- ~pin-depends~ の存在を禁止
+- パスが opam-repository の形式に準拠しているかの確認：~packages/$package-name/$package-version/opam~
+- 以前のバージョンから ~dev-repo~ や ~homepage~ が変更された場合に警告（base58 パッケージのような競合を避けるため）
+- パッケージの削除は警告を出力
+
+このツールは警告とエラーを収集し、opam ファイルごとにすべて報告します。全てのチェックが通った場合は緑のチェックマークが投稿されます。
+
+上述の通り、（a）チェックのアイデア、（b）ツールの誤動作の報告、そして（c）出力の改善についても歓迎します。現在は主に opam API を使用した約600行の OCaml コードです。これは "opam-repo-ci" の一部ではありません。opam-repo-ci はすでにこれらのチェックの一部を行っていますが、opam-repo-ci が PR にコメントを投稿できないことを含め、様々な技術的・社会的理由があります。
+
+https://github.com/hannesm/opam-review
+      </cwn_what>
+    </cwn_entry>
+    <cwn_entry>
+      <cwn_title>hermetic, eio-chaos, eio-fs, eio-net: Eio ケイパビリティを使ったストレステスト</cwn_title>
+      <cwn_url>https://discuss.ocaml.org/t/ann-hermetic-eio-chaos-eio-fs-eio-net-using-eio-capabilities-for-stress-tests/18896/1</cwn_url>
+      <cwn_who>Thomas Gazagnaire が発表しました</cwn_who>
+      <cwn_what>
+皆さん、こんにちは。
+
+[eio](https://github.com/ocaml-multicore/eio) を使ったアプリケーション向けに、電源断やネットワーク障害のシミュレーションなどのストレステストを書くための補助パッケージのリリースをお知らせします：
+
+#+begin_example
+opam install eio-chaos eio-fs eio-net hermetic
+#+end_example
+
+これにより以下のように記述できます：
+
+#+begin_src ocaml
+let () =
+  Eio_chaos.run [ Eio_fs_chaos.disk (); Eio_net_chaos.network () ]
+  @@ fun env -> My_app.main env
+#+end_src
+
+~Eio_chaos~ は ~Eio_mock~ の拡張で、おおまかに以下の動作をします：
+- まずアプリケーションを一度実行して全 I/O のトレースを記録する
+- 次にアプリケーションを複数回再実行し、アプリケーションが I/O を行うたびに回答に「摂動」を加える（ファイルシステムやネットワーク障害の注入）、クラッシュをシミュレートしてアプリケーションが安全に再起動できるかチェックするなど
+- これら全ては、アプリケーションが決定論的であり、全ての I/O が Eio ケイパビリティを通じて適切に行われる場合にのみ機能します。ミスを避けるために [hermetic](https://github.com/samoht/ocaml-hermetic) もリリースしました。これはアンビエントケイパビリティを持つ関数の呼び出しを禁止するために標準ライブラリをシャドウします。完全ではありませんが（サードパーティライブラリが直接呼び出す場合もあります）、私の経験では多くのケースをすでに防いでくれます！
+
+ext4 ディスクモデルは [Ferrite](https://dl.acm.org/doi/10.1145/2872362.2872406) に触発されており、macOS バリアントも含みます。ネットワークモデルはカスタムですが、Linux、macOS、Windows の癖を再現しようとしています。
+
+同じシミュレータを使って、[SibylFS](https://sibylfs.github.io/) や [NetSem](https://www.cl.cam.ac.uk/~pes20/Netsem/index.html) の精神でカーネルトレースを再生することにより、ユーザー提供の ~env#fs~ や ~env#net~ と記録されたカーネルトレースを比較しながら Eio デバイスの適合性をテストすることもできます。これにより OCaml の Unix モジュールや Eio 自体のいくつかのバグが発見されました（非常に迅速に修正されています！）。
+
+最後に [eio-fs](https://github.com/samoht/ocaml-eio-fs) と [eio-net](https://github.com/samoht/ocaml-eio-net) は、これらのデバイスのインメモリ実装（chaos フレームワークを使って自身の適合性チェックを行う）とその他のヘルパーも提供しています。静的ファイルをインメモリ ~env#fs~ を公開する OCaml モジュールに埋め込む便利な ~eio-fs-crunch~ バイナリも含まれます。
+
+詳しくは[ブログ](https://gazagnaire.org/blog/2026-11-23-eio-fs-net.html)をご覧ください。フィードバックをお待ちしています！
+      </cwn_what>
+    </cwn_entry>
+    <cwn_entry>
+      <cwn_title>OUPS ミートアップ 2026年12月</cwn_title>
+      <cwn_url>https://discuss.ocaml.org/t/oups-meetup-december-2026/18899/1</cwn_url>
+      <cwn_who>ancolie が発表しました</cwn_who>
+      <cwn_what>
+皆さん、こんにちは。
+
+[11月のミートアップ](https://discuss.ocaml.org/t/oups-meetup-november-2026)はキャンセルとなり、*12月2日*に再スケジュールされました。
+
+ピザを何枚注文すべきか把握するため、[meetup で登録](https://www.meetup.com/ocaml-paris/events/317552551)をお願いします。
+
+ありがとうございます！
+      </cwn_what>
+    </cwn_entry>
+    <cwn_entry>
+      <cwn_title>merge-fmt 0.5.1: コードフォーマッターでマージコンフリクトを解決</cwn_title>
+      <cwn_url>https://discuss.ocaml.org/t/ann-merge-fmt-0-5-1-resolve-merge-conflicts-with-code-formatters/18906/1</cwn_url>
+      <cwn_who>Hhugo が発表しました</cwn_who>
+      <cwn_what>
+merge-fmt 0.5.1 のリリースをお知らせします。
+
+~merge-fmt~ はマージ前にファイルの各バージョンをフォーマットすることでマージコンフリクトを解決します。フォーマットの違いだけによるコンフリクトはなくなります。~ocamlformat~、~refmt~、~dune~ をサポートし、スタンドアロン、git mergetool、または git merge driver として動作します。
+
+0.4 以降の新機能：
+
+- *Jujutsu サポート*：~merge-fmt setup-jj-mergetool --update~ を実行し、~jj resolve --tool merge-fmt~ で使用（jj 0.33 以降が必要）。
+- *Windows と macOS* のテストとサポート。
+- *より安全なマージ*：入力ファイルはそのまま保持され、フォーマッターの失敗はマージ全体を失敗させなくなり、残ったコンフリクトはマーカー付きで出力に書き込まれます。
+- *バグ修正*：サブディレクトリから実行した場合もリポジトリ全体でコンフリクトが解決されるように、スペースを含むファイル名が動作するように、dune および Reason ファイルが正しくフォーマットされるように修正。
+
+以前のバージョンで git mergetool としてリポジトリをセットアップした場合は、~merge-fmt setup-mergetool --update~ を再度実行してください。merge-fmt は OCaml 4.14 と dune 3.15 以降を必要とするようになりました。
+
+    opam install merge-fmt
+
+変更ログ：https://github.com/hhugo/merge-fmt/blob/main/CHANGES.md
+      </cwn_what>
+    </cwn_entry>
+  </cwn_body>
+</cwn>
