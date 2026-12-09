@@ -1,0 +1,1067 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+"http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+<meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>OCaml Weekly News</title>
+<meta name="generator" content="Org Mode" />
+<style type="text/css">
+  #content { max-width: 60em; margin: auto; }
+  .title  { text-align: center;
+             margin-bottom: .2em; }
+  .subtitle { text-align: center;
+              font-size: medium;
+              font-weight: bold;
+              margin-top:0; }
+  .todo   { font-family: monospace; color: red; }
+  .done   { font-family: monospace; color: green; }
+  .priority { font-family: monospace; color: orange; }
+  .tag    { background-color: #eee; font-family: monospace;
+            padding: 2px; font-size: 80%; font-weight: normal; }
+  .timestamp { color: #bebebe; }
+  .timestamp-kwd { color: #5f9ea0; }
+  .org-right  { margin-left: auto; margin-right: 0px;  text-align: right; }
+  .org-left   { margin-left: 0px;  margin-right: auto; text-align: left; }
+  .org-center { margin-left: auto; margin-right: auto; text-align: center; }
+  .underline { text-decoration: underline; }
+  #postamble p, #preamble p { font-size: 90%; margin: .2em; }
+  p.verse { margin-left: 3%; }
+  pre {
+    border: 1px solid #e6e6e6;
+    border-radius: 3px;
+    background-color: #f2f2f2;
+    padding: 8pt;
+    font-family: monospace;
+    overflow: auto;
+    margin: 1.2em;
+  }
+  pre.src {
+    position: relative;
+    overflow: auto;
+  }
+  pre.src:before {
+    display: none;
+    position: absolute;
+    top: -8px;
+    right: 12px;
+    padding: 3px;
+    color: #555;
+    background-color: #f2f2f299;
+  }
+  pre.src:hover:before { display: inline; margin-top: 14px;}
+  /* Languages per Org manual */
+  pre.src-asymptote:before { content: 'Asymptote'; }
+  pre.src-awk:before { content: 'Awk'; }
+  pre.src-authinfo::before { content: 'Authinfo'; }
+  pre.src-C:before { content: 'C'; }
+  /* pre.src-C++ doesn't work in CSS */
+  pre.src-clojure:before { content: 'Clojure'; }
+  pre.src-css:before { content: 'CSS'; }
+  pre.src-D:before { content: 'D'; }
+  pre.src-ditaa:before { content: 'ditaa'; }
+  pre.src-dot:before { content: 'Graphviz'; }
+  pre.src-calc:before { content: 'Emacs Calc'; }
+  pre.src-emacs-lisp:before { content: 'Emacs Lisp'; }
+  pre.src-fortran:before { content: 'Fortran'; }
+  pre.src-gnuplot:before { content: 'gnuplot'; }
+  pre.src-haskell:before { content: 'Haskell'; }
+  pre.src-hledger:before { content: 'hledger'; }
+  pre.src-java:before { content: 'Java'; }
+  pre.src-js:before { content: 'Javascript'; }
+  pre.src-latex:before { content: 'LaTeX'; }
+  pre.src-ledger:before { content: 'Ledger'; }
+  pre.src-lisp:before { content: 'Lisp'; }
+  pre.src-lilypond:before { content: 'Lilypond'; }
+  pre.src-lua:before { content: 'Lua'; }
+  pre.src-matlab:before { content: 'MATLAB'; }
+  pre.src-mscgen:before { content: 'Mscgen'; }
+  pre.src-ocaml:before { content: 'Objective Caml'; }
+  pre.src-octave:before { content: 'Octave'; }
+  pre.src-org:before { content: 'Org mode'; }
+  pre.src-oz:before { content: 'OZ'; }
+  pre.src-plantuml:before { content: 'Plantuml'; }
+  pre.src-processing:before { content: 'Processing.js'; }
+  pre.src-python:before { content: 'Python'; }
+  pre.src-R:before { content: 'R'; }
+  pre.src-ruby:before { content: 'Ruby'; }
+  pre.src-sass:before { content: 'Sass'; }
+  pre.src-scheme:before { content: 'Scheme'; }
+  pre.src-screen:before { content: 'Gnu Screen'; }
+  pre.src-sed:before { content: 'Sed'; }
+  pre.src-sh:before { content: 'shell'; }
+  pre.src-sql:before { content: 'SQL'; }
+  pre.src-sqlite:before { content: 'SQLite'; }
+  /* additional languages in org.el's org-babel-load-languages alist */
+  pre.src-forth:before { content: 'Forth'; }
+  pre.src-io:before { content: 'IO'; }
+  pre.src-J:before { content: 'J'; }
+  pre.src-makefile:before { content: 'Makefile'; }
+  pre.src-maxima:before { content: 'Maxima'; }
+  pre.src-perl:before { content: 'Perl'; }
+  pre.src-picolisp:before { content: 'Pico Lisp'; }
+  pre.src-scala:before { content: 'Scala'; }
+  pre.src-shell:before { content: 'Shell Script'; }
+  pre.src-ebnf2ps:before { content: 'ebfn2ps'; }
+  /* additional language identifiers per "defun org-babel-execute"
+       in ob-*.el */
+  pre.src-cpp:before  { content: 'C++'; }
+  pre.src-abc:before  { content: 'ABC'; }
+  pre.src-coq:before  { content: 'Coq'; }
+  pre.src-groovy:before  { content: 'Groovy'; }
+  /* additional language identifiers from org-babel-shell-names in
+     ob-shell.el: ob-shell is the only babel language using a lambda to put
+     the execution function name together. */
+  pre.src-bash:before  { content: 'bash'; }
+  pre.src-csh:before  { content: 'csh'; }
+  pre.src-ash:before  { content: 'ash'; }
+  pre.src-dash:before  { content: 'dash'; }
+  pre.src-ksh:before  { content: 'ksh'; }
+  pre.src-mksh:before  { content: 'mksh'; }
+  pre.src-posh:before  { content: 'posh'; }
+  /* Additional Emacs modes also supported by the LaTeX listings package */
+  pre.src-ada:before { content: 'Ada'; }
+  pre.src-asm:before { content: 'Assembler'; }
+  pre.src-caml:before { content: 'Caml'; }
+  pre.src-delphi:before { content: 'Delphi'; }
+  pre.src-html:before { content: 'HTML'; }
+  pre.src-idl:before { content: 'IDL'; }
+  pre.src-mercury:before { content: 'Mercury'; }
+  pre.src-metapost:before { content: 'MetaPost'; }
+  pre.src-modula-2:before { content: 'Modula-2'; }
+  pre.src-pascal:before { content: 'Pascal'; }
+  pre.src-ps:before { content: 'PostScript'; }
+  pre.src-prolog:before { content: 'Prolog'; }
+  pre.src-simula:before { content: 'Simula'; }
+  pre.src-tcl:before { content: 'tcl'; }
+  pre.src-tex:before { content: 'TeX'; }
+  pre.src-plain-tex:before { content: 'Plain TeX'; }
+  pre.src-verilog:before { content: 'Verilog'; }
+  pre.src-vhdl:before { content: 'VHDL'; }
+  pre.src-xml:before { content: 'XML'; }
+  pre.src-nxml:before { content: 'XML'; }
+  /* add a generic configuration mode; LaTeX export needs an additional
+     (add-to-list 'org-latex-listings-langs '(conf " ")) in .emacs */
+  pre.src-conf:before { content: 'Configuration File'; }
+
+  table { border-collapse:collapse; }
+  caption.t-above { caption-side: top; }
+  caption.t-bottom { caption-side: bottom; }
+  td, th { vertical-align:top;  }
+  th.org-right  { text-align: center;  }
+  th.org-left   { text-align: center;   }
+  th.org-center { text-align: center; }
+  td.org-right  { text-align: right;  }
+  td.org-left   { text-align: left;   }
+  td.org-center { text-align: center; }
+  dt { font-weight: bold; }
+  .footpara { display: inline; }
+  .footdef  { margin-bottom: 1em; }
+  .figure { padding: 1em; }
+  .figure p { text-align: center; }
+  .equation-container {
+    display: table;
+    text-align: center;
+    width: 100%;
+  }
+  .equation {
+    vertical-align: middle;
+  }
+  .equation-label {
+    display: table-cell;
+    text-align: right;
+    vertical-align: middle;
+  }
+  .inlinetask {
+    padding: 10px;
+    border: 2px solid gray;
+    margin: 10px;
+    background: #ffffcc;
+  }
+  #org-div-home-and-up
+   { text-align: right; font-size: 70%; white-space: nowrap; }
+  textarea { overflow-x: auto; }
+  .linenr { font-size: smaller }
+  .code-highlighted { background-color: #ffff00; }
+  .org-info-js_info-navigation { border-style: none; }
+  #org-info-js_console-label
+    { font-size: 10px; font-weight: bold; white-space: nowrap; }
+  .org-info-js_search-highlight
+    { background-color: #ffff00; color: #000000; font-weight: bold; }
+  .org-svg { }
+</style>
+<style type="text/css">#table-of-contents h2 { display: none } .title { display: none } .authorname { text-align: right }</style>
+<style type="text/css">.outline-2 {border-top: 1px solid black;}</style>
+</head>
+<body>
+<div id="content" class="content">
+<h1 class="title">OCaml Weekly News</h1>
+<p>
+<a href="2026.11.03.html">先週号</a> <a href="index.html">上へ</a> <a href="2026.11.17.html">次週号</a>
+</p>
+
+<p>
+こんにちは
+</p>
+
+<p>
+2026年11月3日から10日までの週の OCaml Weekly News をお届けします。
+</p>
+
+<div id="table-of-contents" role="doc-toc">
+<h2>Table of Contents</h2>
+<div id="text-table-of-contents" role="doc-toc">
+<ul>
+<li><a href="#1">neocaml 0.11</a></li>
+<li><a href="#2">OSEC-2026-30: OCaml ランタイム「エフェメロンのデータがまだ参照されているにもかかわらず解放される」</a></li>
+<li><a href="#3">OSEC-2026-28: github.com/ocaml/ocaml.org: `/conferences/ocaml/**` におけるパストラバーサルによる未認証の任意ファイル読み取り</a></li>
+<li><a href="#4">OCaml 4.14.5 リリース</a></li>
+<li><a href="#5">rocq-typescript-extraction（実験的）：Rocq の定義を TypeScript ES モジュールに抽出する</a></li>
+<li><a href="#6">カバレッジツール Bisect_ppx が ocaml-ppx へ移管</a></li>
+<li><a href="#7">ブログ記事：AST から CST へ</a></li>
+<li><a href="#8">OCamlPro にて Senior OCaml エンジニア / テックリード – Elpe オープンソースツール（SuperSafe プロジェクト）募集</a></li>
+<li><a href="#9">Alcotest 1.10 および dune-release 2.3 リリース</a></li>
+<li><a href="#org5844e52">過去の CWN</a></li>
+</ul>
+</div>
+</div>
+<div id="outline-container-1" class="outline-2">
+<h2 id="1">neocaml 0.11</h2>
+<div class="outline-text-2" id="text-1">
+<p>
+Archive: <a href="https://discuss.ocaml.org/t/ann-neocaml-0-11/18709/1">https://discuss.ocaml.org/t/ann-neocaml-0-11/18709/1</a>
+</p>
+</div>
+<div id="outline-container-org0ccf6ed" class="outline-3">
+<h3 id="org0ccf6ed">Tim McGilchrist が発表しました</h3>
+<div class="outline-text-3" id="text-org0ccf6ed">
+<p>
+neocaml は tree-sitter を利用した OCaml 用 Emacs メジャーモードです。新機能の追加と新しい tree-sitter グラマーの構築に向けて大規模な作業を行いました。@bbatsov が
+<a href="https://batsov.com/articles/2026/11/05/neocaml-0-11-oxcaml-indentation-styles-and-odoc/">https://batsov.com/articles/2026/11/05/neocaml-0-11-oxcaml-indentation-styles-and-odoc/</a>
+にて作業内容をわかりやすくまとめています。
+</p>
+
+<p>
+まだ使っていない方はぜひ neocaml をお試しください。新機能へのフィードバックをお待ちしています。ありがとうございます。
+</p>
+</div>
+</div>
+</div>
+<div id="outline-container-2" class="outline-2">
+<h2 id="2">OSEC-2026-30: OCaml ランタイム「エフェメロンのデータがまだ参照されているにもかかわらず解放される」</h2>
+<div class="outline-text-2" id="text-2">
+</div>
+<div id="outline-container-org82a3551" class="outline-3">
+<h3 id="org82a3551">Hannes Mehnert が発表しました</h3>
+<div class="outline-text-3" id="text-org82a3551">
+<p>
+皆さんへ、
+</p>
+
+<p>
+OCaml ランタイムに関する新しいセキュリティアドバイザリが公開されました。以下にアドバイザリの内容を記載します。また、
+<a href="https://github.com/ocaml/security-advisories">https://github.com/ocaml/security-advisories</a> および
+<a href="https://osv.dev/list?q=&amp;ecosystem=opam">https://osv.dev/list?q=&amp;ecosystem=opam</a>
+でもご確認いただけます。
+</p>
+
+<p>
+OCaml 5 ではこの問題はすでに修正されています。
+</p>
+
+<p>
+よろしくお願いします。
+</p>
+
+<p>
+Hannes
+</p>
+
+<pre class="example" id="org1057dc6">
+id: OSEC-2026-30
+modified:  "2026-11-06T12:30:00Z"
+published: "2026-11-06T12:30:00Z"
+severity: 
+"CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:L/VI:L/VA:H/SC:N/SI:N/SA:N/E:P"
+severity_score: "7 (High)"
+affected: "ocaml" {&lt; "4.14.5"}
+events: [
+   [
+     git "https://github.com/ocaml/ocaml" [
+       [fixed "da301a20833b765e268d677fe693d29fe51793ad"]
+     ]
+   ]
+]
+credits: [
+   [reporter "Igor Santos-Grueiro"]
+   [coordinator "Hannes Mehnert"]
+   [remediation_reviewer "Florian Angeletti"]
+   [remediation_developer "Gabriel Scherer"]
+]
+cwe: [ CWE-416 ]
+</pre>
+
+<p>
+<b>キーが `Infix_tag` クロージャの場合、エフェメロンのデータがまだ参照されているにもかかわらず解放される</b>
+</p>
+</div>
+<div id="outline-container-org1925932" class="outline-4">
+<h4 id="org1925932">概要</h4>
+<div class="outline-text-4" id="text-org1925932">
+<p>
+OCaml 4.14.5 より前のバージョンにおいて、エフェメロンのキーが `Infix_tag` を持つクロージャ（相互再帰グループの中で最初以外の関数）である場合、マークフェーズはエフェメロンのデータを生存させません。ただし、キー自体は生存しています。クリーンフェーズではキーを生存として扱うため、データフィールドはそのまま残ります。その後、スイープフェーズがデータブロックを解放します。メジャーコレクション後、エフェメロンのデータフィールドは解放済みのブロックを指し続けます。
+</p>
+
+<p>
+これは、PR <a href="https://github.com/ocaml/ocaml/pull/9742">#9742</a> が対処しなかった <a href="https://github.com/ocaml/ocaml/issues/7810">#7810</a> の一部と考えられます。PR <a href="https://github.com/ocaml/ocaml/pull/9742">#9742</a> はクリーンフェーズとマイナーコレクターを修正しましたが、`mark_ephe_aux` は変更しませんでした。
+</p>
+
+<p>
+CVSS スコアが高くなるのは以下の条件下に限られる点にご注意ください：
+</p>
+<ul class="org-ul">
+<li><i>アプリケーションがエフェメロンを使用している場合</i></li>
+<li><i>かつ、アプリケーションがネットワーク越しにアクセス可能である場合</i></li>
+<li><i>かつ、攻撃者がこのメモリ安全性の問題を攻撃チェーンとして悪用する方法を見つけられる場合</i></li>
+</ul>
+</div>
+</div>
+<div id="outline-container-org929f474" class="outline-4">
+<h4 id="org929f474">再現方法</h4>
+<div class="outline-text-4" id="text-org929f474">
+<div class="org-src-container">
+<pre class="src src-ocaml">[@@@alert "-old_ephemeron_api"]
+let infix n = let rec f () = n and g () = f () in g
+
+let build key n =
+   let e = Ephemeron.K1.create () in
+   let w = Weak.create 1 in
+   let d = ref n in
+   Ephemeron.K1.set_key e key;
+   Ephemeron.K1.set_data e d;
+   Weak.set w 0 (Some d);
+   (e, w)
+
+let run key =
+   let (e, w) = build key 1 in
+   Gc.full_major ();
+   Printf.printf "tag=%d weak=%b check_key=%b check_data=%b\n"
+     (Obj.tag (Obj.repr key)) (Weak.check w 0)
+     (Ephemeron.K1.check_key e) (Ephemeron.K1.check_data e);
+   ignore (Sys.opaque_identity key)
+
+let () =
+   if Sys.argv.(1) = "infix" then run (infix 1) else run (ref 1)
+</pre>
+</div>
+
+<p>
+`Obj` はキーのタグを出力するためだけに使用しています。プログラムはコレクション後にデータを読み取りません。
+</p>
+</div>
+</div>
+<div id="outline-container-org411e243" class="outline-4">
+<h4 id="org411e243">タイムライン</h4>
+<div class="outline-text-4" id="text-org411e243">
+<ul class="org-ul">
+<li>2026-10-04: メールによる初回報告</li>
+<li>2026-10-09: 修正の開発とコミット</li>
+<li>2026-11-03: 修正のレビューとマージ</li>
+<li>2026-11-06: OCaml 4.14.5 リリース</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div id="outline-container-3" class="outline-2">
+<h2 id="3">OSEC-2026-28: github.com/ocaml/ocaml.org: `/conferences/ocaml/**` におけるパストラバーサルによる未認証の任意ファイル読み取り</h2>
+<div class="outline-text-2" id="text-3">
+</div>
+<div id="outline-container-org1a26558" class="outline-3">
+<h3 id="org1a26558">Hannes Mehnert が発表しました</h3>
+<div class="outline-text-3" id="text-org1a26558">
+<p>
+皆さんへ、
+</p>
+
+<p>
+<a href="https://github.com/ocaml/ocaml.org">https://github.com/ocaml/ocaml.org</a> のウェブサイトのソースコードに関する新しいセキュリティアドバイザリが公開されました。以下にアドバイザリの内容を記載します。また、
+<a href="https://github.com/ocaml/security-advisories">https://github.com/ocaml/security-advisories</a> および
+<a href="https://osv.dev/list?q=&amp;ecosystem=opam">https://osv.dev/list?q=&amp;ecosystem=opam</a>
+でもご確認いただけます。
+</p>
+
+<p>
+システム管理者によると、ocaml.org サーバーは秘密情報を含まない Docker コンテナ内で実行されているとのことです。
+</p>
+
+<p>
+よろしくお願いします。
+</p>
+
+<p>
+Hannes
+</p>
+
+<pre class="example" id="orge184bee">
+id: OSEC-2026-28
+modified: "2026-11-06T13:30:00Z"
+published: "2026-11-06T13:30:00Z"
+severity: "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N"
+severity_score: "7.5 (High)"
+events: [
+   [
+     git "https://github.com/ocaml/ocaml.org" [
+       [fixed "6b08ea625214fddcdd03cf990c004bc2dd77c17a"]
+     ]
+   ]
+]
+credits: [
+   [reporter "Sahil Kushwaha"]
+   [coordinator "Hannes Mehnert"]
+   [remediation_developer "Cuihtlauac Alvarado"]
+]
+cwe: [ CWE-22 ]
+</pre>
+
+<p>
+<b>`/conferences/ocaml/**` におけるパストラバーサルによる未認証の任意ファイル読み取り</b>
+</p>
+
+<p>
+ocaml.org への `GET /conferences/ocaml/&lt;path&gt;` リクエストは、生のリクエストターゲットを `OCAMLORG_V2_PATH`（`/v2`）に連結し、`Dream.from_filesystem` で提供します。これは `Dream.static` が行うパス検証をバイパスしています。`..` セグメントを含む未認証リクエストにより `/v2` を脱出し、サーバープロセス（コンテナ内で `root` として実行）として任意のファイルを読み取ることができます。
+</p>
+
+<p>
+<a href="https://ocaml.org">https://ocaml.org</a> の本番デプロイは秘密情報を含まない専用 Docker コンテナ内にあるため、ソースコードに脆弱性は存在しますが、本番デプロイへの実際の影響はありませんでした。
+</p>
+</div>
+<div id="outline-container-orgc80f778" class="outline-4">
+<h4 id="orgc80f778">影響を受けるコード</h4>
+<div class="outline-text-4" id="text-orgc80f778">
+<p>
+`src/ocamlorg_web/lib/handler.ml:1544（コミット ocaml/ocaml.org@31249f2d69fcb243284d3a6a2b91c0a4963f25b5）`：
+</p>
+
+<div class="org-src-container">
+<pre class="src src-ocaml">let v2_asset req =
+   let&lt;/&gt;? path =
+     try Some (Config.v2_path ^ Dream.target req) with _ -&gt; None
+   in
+   let&lt;/&gt;? () = if Sys.file_exists path then Some () else None in
+   Filename.(Dream.from_filesystem (dirname path) (basename path) req)
+</pre>
+</div>
+
+<p>
+このルートは公開されています（`src/ocamlorg_web/lib/router.ml:186`）：
+</p>
+
+<div class="org-src-container">
+<pre class="src src-ocaml">Dream.get "/conferences/ocaml/**" Handler.v2_asset;
+</pre>
+</div>
+
+<p>
+`Config.v2_path` は `OCAMLORG_V2_PATH` であり、本番イメージ（`Dockerfile:68`）では `/v2` に設定されています。`Dream.target` は受信したリクエストターゲットをそのまま返し、`.` や `..` のコンポーネントは拒否されません。
+</p>
+</div>
+</div>
+<div id="outline-container-org82134d2" class="outline-4">
+<h4 id="org82134d2">タイムライン</h4>
+<div class="outline-text-4" id="text-org82134d2">
+<ul class="org-ul">
+<li>2026-10-31: <a href="https://github.com/ocaml/security-advisories">https://github.com/ocaml/security-advisories</a> 経由で報告</li>
+<li>2026-11-02: <a href="https://github.com/ocaml/ocaml.org/pull/3942">https://github.com/ocaml/ocaml.org/pull/3942</a> にて修正、ocaml.org にデプロイ</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div id="outline-container-4" class="outline-2">
+<h2 id="4">OCaml 4.14.5 リリース</h2>
+<div class="outline-text-2" id="text-4">
+<p>
+Archive: <a href="https://discuss.ocaml.org/t/ocaml-4-14-5-released/18733/1">https://discuss.ocaml.org/t/ocaml-4-14-5-released/18733/1</a>
+</p>
+</div>
+<div id="outline-container-org10526a6" class="outline-3">
+<h3 id="org10526a6">octachron が発表しました</h3>
+<div class="outline-text-3" id="text-org10526a6">
+<p>
+Marie Skłodowska-Curie と Lise Meitner の誕生日を祝して、OCaml バージョン 4.14.5 のリリースをお知らせします。
+</p>
+
+<p>
+このリリースには、6 件のセキュリティ修正、パターンマッチングのコンパイル誤りの修正、および最新バージョンの macOS 向けの設定修正が含まれています。詳細は以下の変更履歴をご参照ください。
+</p>
+
+<p>
+以前の 4.14 バージョンの OCaml を使用している場合は、この新しいバージョンへの切り替えをお勧めします。
+</p>
+</div>
+<div id="outline-container-org048f175" class="outline-4">
+<h4 id="org048f175">OCaml 4.14 のアクティブメンテナンス終了の評価について</h4>
+<div class="outline-text-4" id="text-org048f175">
+<p>
+重要なお知らせとして、2027年1月に、2027年1月から6月の間に 4.14 ブランチのアクティブメンテナンスを停止することが妥当かどうかの評価を開始します。これは、4.14 のメンテナンスが年々困難になっていることを考慮したものです。
+</p>
+
+<p>
+この評価で重大な問題が見つからなければ、2027年6月から2027年末の間に OCaml 4.14 のアクティブメンテナンスを停止する予定です。OCaml 4.14 は引き続き利用可能であり、ベストエフォートベースで新しい OS や C コンパイラとの互換性を維持するよう努めます。
+</p>
+
+<p>
+それまでの間、<a href="https://github.com/ocaml/ocaml/issues">OCaml issue tracker</a> へのバグ報告をお気軽にどうぞ。
+</p>
+
+<p>
+Happy hacking,
+Florian Angeletti（OCaml チームを代表して）
+</p>
+</div>
+</div>
+<div id="outline-container-orgab855aa" class="outline-4">
+<h4 id="orgab855aa">インストール手順</h4>
+<div class="outline-text-4" id="text-orgab855aa">
+<p>
+ベースコンパイラは以下のコマンドで opam スイッチとしてインストールできます：
+</p>
+
+<p>
+opam update
+opam switch create 4.14.5
+</p>
+
+<p>
+リリース候補のソースコードは以下からも直接入手できます：
+</p>
+<ul class="org-ul">
+<li><a href="https://github.com/ocaml/ocaml/archive/4.14.5.tar.gz">GitHub</a></li>
+<li><a href="https://caml.inria.fr/pub/distrib/ocaml-4.14/ocaml-4.14.5.tar.gz">Inria archive</a></li>
+</ul>
+</div>
+</div>
+<div id="outline-container-org5a3cf5f" class="outline-4">
+<h4 id="org5a3cf5f">OCaml 4.14.5 の変更点（2026年11月6日）</h4>
+<div class="outline-text-4" id="text-org5a3cf5f">
+</div>
+<ul class="org-ul">
+<li><a id="org70b6c97"></a>バグ修正：<br />
+<div class="outline-text-5" id="text-org70b6c97">
+<ul class="org-ul">
+<li><a href="https://github.com/ocaml/ocaml/issues/15019">15019</a>, <a href="https://github.com/ocaml/ocaml/issues/15030">15030</a>, <a href="https://osv.dev/vulnerability/OSEC-2026-18">OSEC-2026-18</a>: `Marshal.from_{string,bytes}`: 総データ長の計算におけるオーバーフローを防止。
+(Xavier Leroy、Akshay Singh による報告、Nicolás Ojeda Bär と Antonin Décimo によるレビュー)</li>
+
+<li><a href="https://github.com/ocaml/ocaml/issues/15113">15113</a>, <a href="https://osv.dev/vulnerability/OSEC-2026-21">OSEC-2026-21</a>: `Str.string_partial_match`: キャプチャされたグループが有効であることを確認。
+(Xavier Leroy、Nicolás Ojeda Bär と Edwin Török によるレビュー)</li>
+
+<li><a href="https://github.com/ocaml/ocaml/issues/15112">15112</a>, <a href="https://osv.dev/vulnerability/OSEC-2026-22">OSEC-2026-22</a>: `Unix.map_file`: データサイズ計算時のオーバーフローを防止。
+(Xavier Leroy と Nicolás Ojeda Bär、Nicolás Ojeda Bär と Edwin Török によるレビュー)</li>
+
+<li><a href="https://github.com/ocaml/ocaml/issues/15115">15115</a>, <a href="https://osv.dev/vulnerability/OSEC-2026-23">OSEC-2026-23</a>: アンマーシャリング（`Marshal.from_{channel,string,bytes}`）の複数の問題を修正。
+(Xavier Leroy、Nicolás Ojeda Bär によるレビュー)</li>
+
+<li><a href="https://github.com/ocaml/ocaml/issues/15133">15133</a>, <a href="https://osv.dev/vulnerability/OSEC-2026-24">OSEC 2026-24</a>: Windows でのコマンドクォート処理における複数の問題を修正。
+(Xavier Leroy と Nicolás Ojeda Bär、Nicolás Ojeda Bär によるレビュー)</li>
+
+<li><a href="https://github.com/ocaml/ocaml/issues/15233">15233</a>, <a href="https://osv.dev/vulnerability/OSEC-2026-30">OSEC-2026-30</a>: エフェメロンのマーキングが Infix ポインタを辿るように修正。
+(Gabriel Scherer、Florian Angeletti によるレビュー)</li>
+
+<li><a href="https://github.com/ocaml/ocaml/issues/15185">15185</a>, <a href="https://github.com/ocaml/ocaml/issues/15187">15187</a>: 即値範囲と冗長なパターンの特定の組み合わせにおけるパターンマッチングのコンパイル誤りを修正。
+(Gabriel Scherer、Alperer Keleş による報告、Vincent Laviron と Florian Angeletti によるレビュー)</li>
+
+<li><a href="https://github.com/ocaml/ocaml/issues/15067">15067</a>, <a href="https://github.com/ocaml/ocaml/issues/15071">15071</a>: macOS の将来バージョンで利用可能な関数の検出を修正。
+(Antonin Décimo、Nicolás Ojeda Bär と Damien Doligez によるレビュー)</li>
+</ul>
+</div>
+</li>
+<li><a id="org541670b"></a>内部ツール：<br />
+<div class="outline-text-5" id="text-org541670b">
+<ul class="org-ul">
+<li><a href="https://github.com/ocaml/ocaml/issues/11100">11100</a>: 失敗したテストが「予期しないエラー」としてカウントされないよう ocamltest を修正。
+(Damien Doligez、Sébastien Hinderer によるレビュー)</li>
+</ul>
+</div>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div id="outline-container-5" class="outline-2">
+<h2 id="5">rocq-typescript-extraction（実験的）：Rocq の定義を TypeScript ES モジュールに抽出する</h2>
+<div class="outline-text-2" id="text-5">
+<p>
+Archive: <a href="https://discuss.ocaml.org/t/ann-rocq-typescript-extraction-experimental-extract-rocq-definitions-to-typescript-es-modules/18734/1">https://discuss.ocaml.org/t/ann-rocq-typescript-extraction-experimental-extract-rocq-definitions-to-typescript-es-modules/18734/1</a>
+</p>
+</div>
+<div id="outline-container-org89201ad" class="outline-3">
+<h3 id="org89201ad">Sora Morimoto が発表しました</h3>
+<div class="outline-text-3" id="text-org89201ad">
+<p>
+Rocq の定義を TypeScript ES モジュールに抽出する Rocq プラグイン、<b><b>rocq-typescript-extraction</b></b> の実験的プレビューを共有できることを嬉しく思います。
+</p>
+</div>
+<div id="outline-container-orgda47f24" class="outline-4">
+<h4 id="orgda47f24">これは何ですか？</h4>
+<div class="outline-text-4" id="text-orgda47f24">
+<p>
+Rocq（旧称 Coq）は OCaml、Haskell、Scheme への抽出を長くサポートしてきました。このプラグインは TypeScript バックエンドを追加し、TypeScript/JavaScript コードから直接インポートして使用できるクリーンな ES モジュールを生成します。
+</p>
+
+<p>
+生成されるコードは消去可能な TypeScript 構文（`namespace`、`enum`、`declare`、`as const` 以外の型アサーションを使用しない）を使用し、厳格な TypeScript 設定（`&#x2013;strict &#x2013;isolatedModules &#x2013;verbatimModuleSyntax &#x2013;erasableSyntaxOnly`）のもとでチェックされます。型ストリッピングを使用した Bun または Node で実行することを想定しています。
+</p>
+</div>
+</div>
+<div id="outline-container-orgace99e0" class="outline-4">
+<h4 id="orgace99e0">主な機能</h4>
+<div class="outline-text-4" id="text-orgace99e0">
+<ul class="org-ul">
+<li>帰納型（`tag` プロパティを持つ判別共用体として）、レコード（`readonly` プロパティを持つインターフェースとして）、再帰関数、モジュール、functor</li>
+<li>標準整数（`nat`、`positive`、`N`、`Z`）を JavaScript の `number` または `bigint` にマッピングする Number および BigInt プリセット</li>
+<li>再帰関数（相互再帰を含む多数のもの）は、深い入力での JavaScript コールスタック制限を回避するため、明示的なスタックを使用したループに変換</li>
+<li>既存の TypeScript 型や実装にマッピングするためのカスタム抽出ディレクティブ（`Extract Inductive`、`Extract Constant` など）</li>
+<li>個別抽出（相対インポートを使用したライブラリごとのファイル）または単一ファイル抽出</li>
+</ul>
+
+<p>
+抽出はパフォーマンスを重視して設計されています。リポジトリには（`bench/` 以下に）ベンチマークが含まれており、幅広いワークロード（ソート、永続データ構造、算術演算、fiat-crypto の暗号プリミティブなど）にわたって、抽出されたコードと手書きの JavaScript/TypeScript 実装を比較しています。特に JavaScript の安全な整数範囲に収まる値に Number プリセットを使用した場合、抽出されたコードが丁寧に書かれた手書きの実装に比べて大幅にパフォーマンスが劣らないことを目標としています。
+</p>
+</div>
+<ul class="org-ul">
+<li><a id="org316a142"></a>最小限の例<br />
+<div class="outline-text-5" id="text-org316a142">
+<p>
+以下を `Tree.v` として保存します：
+</p>
+
+<div class="org-src-container">
+<pre class="src src-coq">From TypeScriptExtraction Require Import Number.
+
+Inductive tree (A : Type) := Leaf | Node (l : tree A) (x : A) (r : tree A).
+Arguments Leaf {A}.
+Arguments Node {A}.
+
+Fixpoint size {A} (t : tree A) : nat :=
+  match t with Leaf =&gt; 0 | Node l _ r =&gt; S (size l + size r) end.
+
+TypeScript Extraction "tree.ts" size.
+</pre>
+</div>
+
+<p>
+コンパイルします：
+</p>
+
+<pre class="example" id="org01ce69e">
+opam exec -- rocq compile Tree.v
+</pre>
+
+<p>
+次に、生成されたモジュールを TypeScript から使用します：
+</p>
+
+<div class="org-src-container">
+<pre class="src src-js">import type { Tree } from "./tree.ts";
+import { leaf, node, size } from "./tree.ts";
+
+const t: Tree&lt;string&gt; = node(leaf, "a", node(leaf, "b", leaf));
+size(t); // 2
+</pre>
+</div>
+
+<p>
+正確な `bigint` 演算には `From TypeScriptExtraction Require Import BigInt.` を使用してください。
+</p>
+</div>
+</li>
+<li><a id="orgc6dd4b3"></a>Zod による境界の保護<br />
+<div class="outline-text-5" id="text-orgc6dd4b3">
+<p>
+生成される型は通常の TypeScript インターフェースであるため、Zod などのランタイムバリデーターと組み合わせて、信頼できない境界（JSON、ネットワーク、ユーザー入力など）で不変条件を強制することができます。
+</p>
+
+<p>
+Rocq：
+</p>
+
+<div class="org-src-container">
+<pre class="src src-coq">From TypeScriptExtraction Require Import Number.
+
+Record point := { px : nat; py : nat }.
+
+Definition swap (p : point) : point := {| px := py p; py := px p |}.
+
+TypeScript Extraction "point.ts" swap.
+</pre>
+</div>
+
+<p>
+抽出された TypeScript（`point.ts`）：
+</p>
+
+<div class="org-src-container">
+<pre class="src src-js">export interface Point {
+  readonly px: number;
+  readonly py: number;
+}
+
+export const swap = (p: Point): Point =&gt; ({ px: p.py, py: p.px });
+</pre>
+</div>
+
+<p>
+Zod との使用例：
+</p>
+
+<div class="org-src-container">
+<pre class="src src-js">import * as z from "zod";
+
+import { swap } from "./point";
+import type { Point } from "./point";
+
+const PointSchema = z.toZod&lt;Point&gt;()(
+  z
+    .strictObject({
+      px: z.number(),
+      py: z.number(),
+    })
+    .readonly()
+);
+
+const untrustedJson = {
+  px: 100,
+  py: 200,
+};
+
+const point = PointSchema.parse(untrustedJson);
+const result = swap(point);
+
+console.log(JSON.stringify(untrustedJson, null, 2));
+console.log(JSON.stringify(result, null, 2));
+</pre>
+</div>
+
+<p>
+これにより、信頼できる計算コア（抽出された `swap`）と境界検証を分離することができます。
+</p>
+
+<p>
+また、ワークフローを実演した短い説明動画（Rocq でステートマシンの定義と性質の証明を行い、それを抽出して React の `useReducer` で直接使用する）も公開されています：
+</p>
+
+<p>
+<a href="https://x.com/smorimoto/status/2118570731990876210">https://x.com/smorimoto/status/2118570731990876210</a>
+</p>
+</div>
+</li>
+</ul>
+</div>
+<div id="outline-container-org882f23c" class="outline-4">
+<h4 id="org882f23c">制限事項と現在の状態（実験的）</h4>
+<div class="outline-text-4" id="text-org882f23c">
+<p>
+これは実験的なものです。プロジェクトで使用する前に、リポジトリのドキュメントで制限事項をよくお読みください：
+</p>
+
+<ul class="org-ul">
+<li><a href="https://github.com/smorimoto/rocq-typescript-extraction/blob/main/docs/encoding.md">TypeScript リファレンス</a>（生成される API、データ表現、および制限事項）</li>
+<li><a href="https://github.com/smorimoto/rocq-typescript-extraction/blob/main/docs/extraction.md">抽出ガイド</a></li>
+</ul>
+</div>
+</div>
+<div id="outline-container-org71629a3" class="outline-4">
+<h4 id="org71629a3">ドキュメント</h4>
+<div class="outline-text-4" id="text-org71629a3">
+<ul class="org-ul">
+<li><a href="https://github.com/smorimoto/rocq-typescript-extraction">README</a>（クイックスタート）</li>
+<li><a href="https://github.com/smorimoto/rocq-typescript-extraction/blob/main/docs/extraction.md">抽出ガイド</a></li>
+<li><a href="https://github.com/smorimoto/rocq-typescript-extraction/blob/main/docs/encoding.md">TypeScript リファレンス</a></li>
+<li><a href="https://github.com/smorimoto/rocq-typescript-extraction/blob/main/CONTRIBUTING.md">コントリビューション</a>（ベンチマーク含む）</li>
+</ul>
+
+<p>
+ソース：<a href="https://github.com/smorimoto/rocq-typescript-extraction">https://github.com/smorimoto/rocq-typescript-extraction</a>
+</p>
+
+<p>
+フィードバック、バグ報告、コントリビューションを歓迎します。
+</p>
+</div>
+</div>
+</div>
+</div>
+<div id="outline-container-6" class="outline-2">
+<h2 id="6">カバレッジツール Bisect_ppx が ocaml-ppx へ移管</h2>
+<div class="outline-text-2" id="text-6">
+<p>
+Archive: <a href="https://discuss.ocaml.org/t/bisect-ppx-the-coverage-tool-moving-to-ocaml-ppx/18752/1">https://discuss.ocaml.org/t/bisect-ppx-the-coverage-tool-moving-to-ocaml-ppx/18752/1</a>
+</p>
+</div>
+<div id="outline-container-org3e97405" class="outline-3">
+<h3 id="org3e97405">Anton Bachin が発表しました</h3>
+<div class="outline-text-3" id="text-org3e97405">
+<p>
+コミュニティの皆さんへ！
+</p>
+
+<p>
+カバレッジツールの Bisect_ppx は、今後 Nathan Rebours と ocaml-ppx チームによってメンテナンスされ、以下の ocaml-ppx org に移管されます：
+</p>
+
+<p>
+<a href="https://github.com/ocaml-ppx/bisect_ppx">https://github.com/ocaml-ppx/bisect_ppx</a>
+</p>
+
+<p>
+ocaml-ppx はすでに Bisect の主要な依存関係である ppxlib のホームであり、Bisect 自身のテストスイート全体でノーマライズに使用されている ocamlformat のホームでもあります。Bisect は常に両者と同期を保つ必要があります。
+</p>
+
+<p>
+プロジェクトの原著者である Xavier Clerc、Xavier Clerc の後を継いでメンテナンスを担当した Leonid Rozenberg、そして長年にわたる全てのコントリビューターに感謝します！
+</p>
+
+<p>
+Happy testing!
+</p>
+
+
+<div id="orgf3d16e2" class="figure">
+<p><img src="https://raw.githubusercontent.com/ocaml-ppx/bisect_ppx/master/doc/sample.gif" alt="sample.gif" />
+</p>
+</div>
+</div>
+</div>
+</div>
+<div id="outline-container-7" class="outline-2">
+<h2 id="7">ブログ記事：AST から CST へ</h2>
+<div class="outline-text-2" id="text-7">
+<p>
+Archive: <a href="https://discuss.ocaml.org/t/blog-post-from-ast-to-cst/18755/1">https://discuss.ocaml.org/t/blog-post-from-ast-to-cst/18755/1</a>
+</p>
+</div>
+<div id="outline-container-orgb687987" class="outline-3">
+<h3 id="orgb687987">Nicolas Ojeda Bar が発表しました</h3>
+<div class="outline-text-3" id="text-orgb687987">
+<p>
+コミュニティの皆さんへ、
+</p>
+
+<p>
+最近 LexiFi では、自社開発言語のパーサーを再設計し、AST（抽象構文木）ではなく CST（具体構文木）を生成するようにしました。目的は CST をプリティプリンターの基盤として使用することです。
+</p>
+
+<p>
+CST アプローチについては原則として知っていましたが、実際の言語で実装されているのを見たことがなかったため、プロジェクトを始めた当初はどれほどうまくいくか完全には確信が持てませんでした。
+</p>
+
+<p>
+プロジェクトが成功した今、設計上の選択肢や学んだ教訓を共有するため、短いブログ記事を書きました。コミュニティの他の方々にも役立てていただければ幸いです。
+</p>
+
+<p>
+<a href="https://www.lexifi.com/blog/ocaml/template-language-cst/">https://www.lexifi.com/blog/ocaml/template-language-cst/</a>
+</p>
+
+<p>
+よろしくお願いします。  
+Nicolas
+</p>
+</div>
+</div>
+</div>
+<div id="outline-container-8" class="outline-2">
+<h2 id="8">OCamlPro にて Senior OCaml エンジニア / テックリード – Elpe オープンソースツール（SuperSafe プロジェクト）募集</h2>
+<div class="outline-text-2" id="text-8">
+<p>
+Archive: <a href="https://discuss.ocaml.org/t/job-senior-ocaml-engineer-tech-lead-elpe-open-source-tool-supersafe-project-at-ocamlpro/18756/1">https://discuss.ocaml.org/t/job-senior-ocaml-engineer-tech-lead-elpe-open-source-tool-supersafe-project-at-ocamlpro/18756/1</a>
+</p>
+</div>
+<div id="outline-container-org02e5bde" class="outline-3">
+<h3 id="org02e5bde">OCamlPro が発表しました</h3>
+<div class="outline-text-3" id="text-org02e5bde">
+<p>
+<b><b>勤務地：</b></b> パリ 6区またはジフ＝シュル＝イヴェット、週最大2日リモート可
+</p>
+
+<p>
+<b><b>契約形態：</b></b> 3年間の有期雇用または無期雇用（CDI）
+</p>
+
+<p>
+<b><b>給与：</b></b> 経験に応じた競争力のある水準
+</p>
+
+<p>
+OCamlPro では、欧州研究・イノベーションプロジェクト <b><b>SuperSafe</b></b> のフレームワーク内で、Pierre-Etienne Meunier が開発した Nix の代替・競合オープンソースツール <b><b>Elpe</b></b> の開発を主導する <b><b>Senior OCaml エンジニア / テックリード</b></b> を募集しています。
+</p>
+
+<p>
+これは主に3年間にわたるキーとなる技術リーダーシップのポジションであり、オープンソースへの貢献、チームのコーディネーション、開発者アドボカシー、そして会社全体への横断的な貢献を組み合わせた役割です。
+</p>
+</div>
+<div id="outline-container-org53df4f4" class="outline-4">
+<h4 id="org53df4f4">プロジェクトについて：Elpe &amp; SuperSafe</h4>
+<div class="outline-text-4" id="text-org53df4f4">
+<p>
+<b><b>SuperSafe</b></b> は高信頼ソフトウェアのセキュリティと安全性に焦点を当てた欧州共同イニシアチブです（<a href="https://super-stack.eu/">https://super-stack.eu/</a> を参照）。このコンソーシアム内で、<b><b>Elpe</b></b> はセキュリティに敏感なプロジェクトにおいて Nix と NixPkgs を置き換えるために設計されたオープンソースツールです。ソースコードは Rust（サーバー）と OCaml（クライアント）で書かれており、こちらから入手できます：<a href="https://nest.pijul.com/pmeunier/elpe/tree%E3%80%82SuperSafe">https://nest.pijul.com/pmeunier/elpe/tree%E3%80%82SuperSafe</a> プロジェクト内での私たちの目標は、現在の Elpe のプロトタイプをロバストで移植性が高く強力なツールに変革し、欧州でユーザーとコントリビューターのコミュニティを構築し、Elpe を中心とした OCamlPro の商業的提供を発展させることです。
+</p>
+
+<p>
+あなたは欧州プロジェクトのロードマップに沿って Elpe の技術的ビジョンとハンズオン実装をリードし、欧州各地の外部パートナーや OCamlPro 内の専任プロジェクトマネージャー、複数のエンジニアと密接に協力することになります。
+</p>
+</div>
+</div>
+<div id="outline-container-org3363a06" class="outline-4">
+<h4 id="org3363a06">業務内容</h4>
+<div class="outline-text-4" id="text-org3363a06">
+<ul class="org-ul">
+<li><b><b>Elpe の開発リード（約60〜70%）：</b></b>
+<ul class="org-ul">
+<li>Elpe の技術アーキテクチャ、コード品質、リリースサイクルを主導する。</li>
+<li>開発者チーム（社内エンジニアと外部オープンソースコントリビューター）のメンタリングとコーディネーション。</li>
+<li>専任プロジェクトマネージャーと密接に協力し、欧州 SuperSafe コンソーシアムのマイルストーンと成果物を整合させる。</li>
+</ul></li>
+<li><b><b>コミュニティアドボカシー &amp; エバンジェリズム（約10〜15%）：</b></b>
+<ul class="org-ul">
+<li>主要なオープンソース・開発者カンファレンス（FOSDEM、Open Source Experience / OSXP、サイバーイベントなど）でプロジェクトを代表する。</li>
+<li>より広いソフトウェア安全・セキュリティコミュニティへの関与（ブログ記事の執筆、RFC、ドキュメント作成、Issue への回答）。</li>
+</ul></li>
+<li><b><b>社内貢献（約15〜20%）：</b></b>
+<ul class="org-ul">
+<li>R&amp;D の成果と商業・製品チームを橋渡しする（プレセールス、RFP、製品デモの技術的専門知識を提供）。</li>
+<li>OCamlPro の全般的な技術ロードマップと横断的エンジニアリングイニシアチブへの貢献。</li>
+</ul></li>
+</ul>
+</div>
+</div>
+<div id="outline-container-orgbd3c39b" class="outline-4">
+<h4 id="orgbd3c39b">求める人材</h4>
+<div class="outline-text-4" id="text-orgbd3c39b">
+<ul class="org-ul">
+<li><b><b>OCaml および Rust の豊富な経験：</b></b> OCaml でロバストでメンテナブルなシステムや開発者ツールを構築した実際の経験、および Rust の実務知識。</li>
+<li><b><b>技術リーダーシップ：</b></b> コードレビューのリード、複雑なコードベースのアーキテクト設計、ジュニア・ミドルエンジニアのメンタリングの経験。</li>
+<li><b><b>オープンソースマインド：</b></b> 最新のバージョン管理ワークフロー（Git/GitLab/GitHub、Pijul への関心）とオープンソースの実践（CI/CD、Issue トリアージ、RFC プロセス、ドキュメント作成）への精通。</li>
+<li><b><b>コミュニケーション &amp; コラボレーション：</b></b>
+<ul class="org-ul">
+<li>コンソーシアムミーティングやカンファレンスでの公演のための流暢な英語（読み書き・会話）。</li>
+<li>OCamlPro 内でのコラボレーションのための流暢なフランス語（読み書き・会話）。</li>
+<li>深い技術的概念を非技術的なステークホルダー（営業チーム、クライアント、プロジェクトパートナー）に伝える能力。</li>
+</ul></li>
+<li><b><b>あると望ましいスキル：</b></b>
+<ul class="org-ul">
+<li>Nix、Nixpkgs、Guix、またはビルドシステム・パッケージマネージャー全般の実践的な知識。</li>
+<li>静的解析、形式手法、コンパイラ設計、またはセキュリティツールの知識。</li>
+<li>EU 資金による研究プロジェクト（Horizon Europe など）での実務経験。</li>
+<li>OCaml エコシステムへの積極的な関与（opam パッケージ、コンパイラへの貢献、ツーリングなど）。</li>
+</ul></li>
+</ul>
+</div>
+</div>
+<div id="outline-container-orgfd3edc9" class="outline-4">
+<h4 id="orgfd3edc9">提供する待遇</h4>
+<div class="outline-text-4" id="text-orgfd3edc9">
+<ul class="org-ul">
+<li>戦略的かつ注目度の高い欧州オープンソースイニシアチブへの直接的な貢献。</li>
+<li>正確さ、型付き関数型プログラミング、オープンスタンダードを重視するエンジニアリング文化。</li>
+<li>カンファレンス（FOSDEM、OSXP など）への参加予算と出張サポート。</li>
+</ul>
+</div>
+</div>
+<div id="outline-container-org5a6e8ff" class="outline-4">
+<h4 id="org5a6e8ff">応募方法</h4>
+<div class="outline-text-4" id="text-org5a6e8ff">
+<p>
+GitHub/GitLab プロフィールまたは最近の OCaml/Rust プロジェクトへのリンクと共に、件名 [Senior OCaml Lead - Elpe] で <b><b>contact@ocamlpro.com</b></b> に履歴書をお送りください。
+</p>
+
+<p>
+応募前にご質問があれば、Discuss の DM でお気軽にお問い合わせください！
+</p>
+</div>
+</div>
+</div>
+</div>
+<div id="outline-container-9" class="outline-2">
+<h2 id="9">Alcotest 1.10 および dune-release 2.3 リリース</h2>
+<div class="outline-text-2" id="text-9">
+<p>
+Archive: <a href="https://discuss.ocaml.org/t/ann-release-of-alcotest-1-10-and-dune-release-2-3/18763/1">https://discuss.ocaml.org/t/ann-release-of-alcotest-1-10-and-dune-release-2-3/18763/1</a>
+</p>
+</div>
+<div id="outline-container-orgc347680" class="outline-3">
+<h3 id="orgc347680">Thomas Gazagnaire が発表しました</h3>
+<div class="outline-text-3" id="text-orgc347680">
+<p>
+皆さんこんにちは、
+</p>
+
+<p>
+`alcotest 1.10.0` と `dune-release 2.3.0` の（まもなくの）リリースをお知らせします。これらのリリースには両プロジェクトの何年分もの積み残し作業が含まれており、ようやくリリースできることをとても嬉しく思います！
+</p>
+
+<p>
+以下のコマンドでお試しいただけます：
+</p>
+
+<pre class="example" id="orgf3530f5">
+opam install dune-release.2.3.0
+
+# https://github.com/ocaml/opam-repository/pull/31135
+opam pin add alcotest.1.10.0 --dev
+</pre>
+
+<p>
+各リリースページに記載されている <a href="https://github.com/mirage/alcotest/releases/tag/1.10.0">24名の alcotest コントリビューター</a> と <a href="https://github.com/tarides/dune-release/releases/tag/2.3.0">13名の dune-release コントリビューター</a> に特に感謝します。
+</p>
+
+<p>
+主なハイライトを以下に示します：
+</p>
+
+<ul class="org-ul">
+<li><b>dune-release</b> が Windows で動作するようになりました（少なくとも `distrib` と `check` が動作し、CI でテストされています）。これは @emillon が 2021年に始めた作業を完成させたもので、リリースアーカイブ生成時に `.gitattributes` の除外設定に従うようになりました（@jjb に感謝）！</li>
+<li><b>alcotest</b> には長く要望されていた機能がいくつか追加されました：
+<ul class="org-ul">
+<li>テストを書くためのコンビネーター群：`suite`、`test`、そして&#x2026; `group`！ そう、<b><b>ネストされたテストが破壊的な API 変更なしに可能になりました</b></b>（@CraigFe の初期 RFC から、@yawaramin と @mjambon からの API 意見を取り入れた実装）。</li>
+<li>失敗したテストすべてでテストのファイルと行番号が表示されるようになりました（@dbuenzli の <a href="https://erratique.ch/software/b0/doc/B0_testing/index.html">B0_testing</a> に触発されたもの）。</li>
+<li>テストスイートにタグを付けられるようになりました（コマンドラインでフィルタリング可能）。これにより、既存の `quick` / `slow` という任意の区別が拡張されます（@CraigFe の RFC にも含まれていましたが、後方互換性を維持するため最終的な実装と API はかなり異なります）。</li>
+<li>JUnit XML ファイルを生成するオプトインモード。変更なしのテストスイートで利用可能（CI 環境で `ALCOTEST_JUNIT=1` を設定するだけ）（@Khady の <a href="https://github.com/Khady/ocaml-junit">junit_alcotest</a> のアイデアに触発されたもの）。</li>
+<li>wasm_of_ocaml サポート（@hhugo と @mefyl による）。</li>
+</ul></li>
+</ul>
+
+<p>
+いくつかの破壊的変更があります：Alcotest は OCaml 4.14 以上を必要とするようになり、（プラグインなどで）拡張するコードに影響がありますが、ほとんどのユーザーにとって変更はかなり透過的なはずです。おかしな動作は不具合です！報告してください！
+</p>
+
+<p>
+タグと JUnit レポートを使ったフレーキーなテストのより良い対処方法の例を含む詳細は、<a href="https://gazagnaire.org/blog/2026-11-09-alcotest-dune-release.html">私のブログ</a>をご覧ください。
+</p>
+</div>
+</div>
+</div>
+<div id="outline-container-org5844e52" class="outline-2">
+<h2 id="org5844e52">過去の CWN</h2>
+<div class="outline-text-2" id="text-org5844e52">
+<p>
+CWN を見逃した場合は、<a href="mailto:alan.schmitt@polytechnique.org">メッセージを送っていただければ</a>メールでお送りします。また、<a href="https://ocaml.jp/cwn-ja/">アーカイブ</a>や<a href="https://ocaml.jp/cwn-ja/cwn.rss">RSS フィード</a>もご覧いただけます。
+</p>
+
+<p>
+毎週メールで受け取りたい場合は、<a href="https://sympa.inria.fr/sympa/info/caml-list">caml-list</a> を購読してください。
+</p>
+
+<div class="authorname" id="org0061c5f">
+<p>
+<a href="https://alan.petitepomme.net/">Alan Schmitt</a>
+</p>
+
+</div>
+</div>
+</div>
+</div>
+</body>
+</html>
