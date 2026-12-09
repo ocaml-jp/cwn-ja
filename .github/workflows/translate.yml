@@ -62,8 +62,13 @@ jobs:
 
       # Install emacs before setup-dune: setup-dune@v2 runs `dune build`
       # at the end of its setup, which needs emacs for the org → html rules.
+      # Refresh the package index first: the runner image's baked-in index can
+      # point at versions already removed from the mirror (404 on fetch).
+      # Recommends (mailutils, postfix, ...) aren't needed for org → html.
       - name: Install emacs
-        run: sudo apt-get install -y emacs-nox
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends emacs-nox
 
       - name: Set up dune
         uses: ocaml-dune/setup-dune@v2
