@@ -5,6 +5,41 @@
 <link>https://ocaml.jp/cwn-ja/</link>
 <description>OCaml Weekly News の日本語訳</description>
 <item>
+  <title>OCaml Weekly News (2026年12月8日版）</title>
+  <pubDate>Tue, 08 Dec 2026 12:00:00 GMT</pubDate>
+  <link>https://ocaml.jp/cwn-ja/2026.12.08.html</link>
+  <guid>https://ocaml.jp/cwn-ja/2026.12.08.html</guid>
+  <description>&lt;ol&gt;&lt;li&gt;&lt;a href="https://ocaml.jp/cwn-ja/2026.12.08.html#1"&gt;OCaml セキュリティチーム&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="https://ocaml.jp/cwn-ja/2026.12.08.html#2"&gt;レトロコンピューティング: Commodore 64 向け OCaml！&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="https://ocaml.jp/cwn-ja/2026.12.08.html#3"&gt;Forester を 10 倍高速化する&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="https://ocaml.jp/cwn-ja/2026.12.08.html#4"&gt;Sarek 20261205: OCaml による GPU カーネル、opam に復帰&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="https://ocaml.jp/cwn-ja/2026.12.08.html#5"&gt;mgit: OCaml ユーザーおよびユニカーネル向け Git の OCaml 再実装&lt;/a&gt;&lt;/li&gt;&lt;/ol&gt;</description>
+</item>
+<item>
+  <title>OCaml Weekly News (2026年12月1日版）</title>
+  <pubDate>Tue, 01 Dec 2026 12:00:00 GMT</pubDate>
+  <link>https://ocaml.jp/cwn-ja/2026.12.01.html</link>
+  <guid>https://ocaml.jp/cwn-ja/2026.12.01.html</guid>
+  <description>&lt;ol&gt;&lt;li&gt;&lt;a href="https://ocaml.jp/cwn-ja/2026.12.01.html#1"&gt;Parseff: OCaml 5 向けパーサーコンビネーターライブラリ&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="https://ocaml.jp/cwn-ja/2026.12.01.html#2"&gt;Eliom 13、Ocsigen Start 9、Ocsigen Toolkit 5&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="https://ocaml.jp/cwn-ja/2026.12.01.html#3"&gt;OCaml 5.6.0 の最初のアルファリリース&lt;/a&gt;&lt;/li&gt;&lt;/ol&gt;</description>
+</item>
+<item>
+  <title>OCaml Weekly News (2026年11月24日版）</title>
+  <pubDate>Tue, 24 Nov 2026 12:00:00 GMT</pubDate>
+  <link>https://ocaml.jp/cwn-ja/2026.11.24.html</link>
+  <guid>https://ocaml.jp/cwn-ja/2026.11.24.html</guid>
+  <description>&lt;ol&gt;&lt;li&gt;&lt;a href="https://ocaml.jp/cwn-ja/2026.11.24.html#1"&gt;console: OCaml の CLI ツールを美しく見せる！&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="https://ocaml.jp/cwn-ja/2026.11.24.html#2"&gt;ocaml-emcc 1.0: OCaml プログラムとその C スタブを WebAssembly へ&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="https://ocaml.jp/cwn-ja/2026.11.24.html#3"&gt;ochre: OCaml 向けシンタックスハイライター&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="https://ocaml.jp/cwn-ja/2026.11.24.html#4"&gt;Alice の最初のリリースを発表：革新的な OCaml ビルドシステム&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="https://ocaml.jp/cwn-ja/2026.11.24.html#5"&gt;opam-repository: 新しい PR チェック ~opam-review~&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="https://ocaml.jp/cwn-ja/2026.11.24.html#6"&gt;hermetic, eio-chaos, eio-fs, eio-net: Eio の capability をストレステストに活用する&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="https://ocaml.jp/cwn-ja/2026.11.24.html#7"&gt;OUPS ミートアップ 2026年12月&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="https://ocaml.jp/cwn-ja/2026.11.24.html#8"&gt;merge-fmt 0.5.1: コードフォーマッターでマージコンフリクトを解消する&lt;/a&gt;&lt;/li&gt;&lt;/ol&gt;</description>
+</item>
+<item>
+  <title>OCaml Weekly News (2026年11月17日版）</title>
+  <pubDate>Tue, 17 Nov 2026 12:00:00 GMT</pubDate>
+  <link>https://ocaml.jp/cwn-ja/2026.11.17.html</link>
+  <guid>https://ocaml.jp/cwn-ja/2026.11.17.html</guid>
+  <description>&lt;ol&gt;&lt;li&gt;&lt;a href="https://ocaml.jp/cwn-ja/2026.11.17.html#1"&gt;Niklaus Wirth の Project Oberon RISC5 マシンの Hardcaml 移植版が 15 fps で DOOM を動かす&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="https://ocaml.jp/cwn-ja/2026.11.17.html#2"&gt;mfetch、依存関係を取得するシンプルなツール&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="https://ocaml.jp/cwn-ja/2026.11.17.html#3"&gt;OCaml コンパイラのブートストラップ&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="https://ocaml.jp/cwn-ja/2026.11.17.html#4"&gt;Dune 3.25&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="https://ocaml.jp/cwn-ja/2026.11.17.html#5"&gt;Merlin と OCaml LSP の新リリース&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="https://ocaml.jp/cwn-ja/2026.11.17.html#6"&gt;Forester 6.0&lt;/a&gt;&lt;/li&gt;&lt;/ol&gt;</description>
+</item>
+<item>
+  <title>OCaml Weekly News (2026年11月10日版）</title>
+  <pubDate>Tue, 10 Nov 2026 12:00:00 GMT</pubDate>
+  <link>https://ocaml.jp/cwn-ja/2026.11.10.html</link>
+  <guid>https://ocaml.jp/cwn-ja/2026.11.10.html</guid>
+  <description>&lt;ol&gt;&lt;li&gt;&lt;a href="https://ocaml.jp/cwn-ja/2026.11.10.html#1"&gt;neocaml 0.11&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="https://ocaml.jp/cwn-ja/2026.11.10.html#2"&gt;OSEC-2026-30: OCaml ランタイム「参照中のエフェメロンデータが解放される」&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="https://ocaml.jp/cwn-ja/2026.11.10.html#3"&gt;OSEC-2026-28: github.com/ocaml/ocaml.org: ~/conferences/ocaml/**~ におけるパストラバーサルによる未認証の任意ファイル読み取り&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="https://ocaml.jp/cwn-ja/2026.11.10.html#4"&gt;OCaml 4.14.5 リリース&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="https://ocaml.jp/cwn-ja/2026.11.10.html#5"&gt;rocq-typescript-extraction（実験的）: Rocq の定義を TypeScript ES モジュールとして抽出する&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="https://ocaml.jp/cwn-ja/2026.11.10.html#6"&gt;カバレッジツール Bisect_ppx が ocaml-ppx へ移管&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="https://ocaml.jp/cwn-ja/2026.11.10.html#7"&gt;ブログ記事：AST から CST へ&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="https://ocaml.jp/cwn-ja/2026.11.10.html#8"&gt;OCamlPro にて Senior OCaml エンジニア / テックリード募集 – Elpe オープンソースツール（SuperSafe プロジェクト）&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="https://ocaml.jp/cwn-ja/2026.11.10.html#9"&gt;Alcotest 1.10 および dune-release 2.3 リリース&lt;/a&gt;&lt;/li&gt;&lt;/ol&gt;</description>
+</item>
+<item>
   <title>OCaml Weekly News (2026年11月3日版）</title>
   <pubDate>Tue, 03 Nov 2026 12:00:00 GMT</pubDate>
   <link>https://ocaml.jp/cwn-ja/2026.11.03.html</link>
@@ -38,41 +73,6 @@
   <link>https://ocaml.jp/cwn-ja/2026.10.06.html</link>
   <guid>https://ocaml.jp/cwn-ja/2026.10.06.html</guid>
   <description>&lt;ol&gt;&lt;li&gt;&lt;a href="https://ocaml.jp/cwn-ja/2026.10.06.html#1"&gt;tinybox: 150本のクラシックゲーム（Pong から Quake まで）とアプリ、OCaml で実装&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="https://ocaml.jp/cwn-ja/2026.10.06.html#2"&gt;IX：OCaml で書かれた完全な OS（カーネル、ツールチェーン、vcs など）&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="https://ocaml.jp/cwn-ja/2026.10.06.html#3"&gt;Michel Mauny、1959〜2026&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="https://ocaml.jp/cwn-ja/2026.10.06.html#4"&gt;dream-html 4.0.0&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="https://ocaml.jp/cwn-ja/2026.10.06.html#5"&gt;hegel-ocaml 0.25.0 - 並行ステートフルプロパティベーステスト&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="https://ocaml.jp/cwn-ja/2026.10.06.html#6"&gt;GADT のチュートリアル&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="https://ocaml.jp/cwn-ja/2026.10.06.html#7"&gt;C++ で実装された OCaml コンパイラ：速いだけでなく、信頼性も向上する&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="https://ocaml.jp/cwn-ja/2026.10.06.html#8"&gt;conf.funcp.org は詐欺の OCaml カンファレンスです&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="https://ocaml.jp/cwn-ja/2026.10.06.html#9"&gt;Vaast 0.0.0 + 設計についての議論&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="https://ocaml.jp/cwn-ja/2026.10.06.html#10"&gt;OCaml の a2a SDK&lt;/a&gt;&lt;/li&gt;&lt;/ol&gt;</description>
-</item>
-<item>
-  <title>OCaml Weekly News (2026年9月29日版）</title>
-  <pubDate>Tue, 29 Sep 2026 12:00:00 GMT</pubDate>
-  <link>https://ocaml.jp/cwn-ja/2026.09.29.html</link>
-  <guid>https://ocaml.jp/cwn-ja/2026.09.29.html</guid>
-  <description>&lt;ol&gt;&lt;li&gt;&lt;a href="https://ocaml.jp/cwn-ja/2026.09.29.html#1"&gt;elm_playground 第2リリース（初心者向けゲームエンジン）&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="https://ocaml.jp/cwn-ja/2026.09.29.html#2"&gt;moonpool 0.12&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="https://ocaml.jp/cwn-ja/2026.09.29.html#3"&gt;tw 1.1.0、OCaml における Tailwind CSS&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="https://ocaml.jp/cwn-ja/2026.09.29.html#4"&gt;Cascade: OCaml における型付き CSS ツールキット&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="https://ocaml.jp/cwn-ja/2026.09.29.html#5"&gt;ppx_deriving_{yaml,ezjsonm,yamlx} 0.5.0&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="https://ocaml.jp/cwn-ja/2026.09.29.html#6"&gt;kqueue-ml 0.5.0&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="https://ocaml.jp/cwn-ja/2026.09.29.html#7"&gt;Windtrap: OCaml テストのためのオールインワンライブラリ&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="https://ocaml.jp/cwn-ja/2026.09.29.html#8"&gt;Ocsigen Server 8.0.0&lt;/a&gt;&lt;/li&gt;&lt;/ol&gt;</description>
-</item>
-<item>
-  <title>OCaml Weekly News (2026年9月22日版）</title>
-  <pubDate>Tue, 22 Sep 2026 12:00:00 GMT</pubDate>
-  <link>https://ocaml.jp/cwn-ja/2026.09.22.html</link>
-  <guid>https://ocaml.jp/cwn-ja/2026.09.22.html</guid>
-  <description>&lt;ol&gt;&lt;li&gt;&lt;a href="https://ocaml.jp/cwn-ja/2026.09.22.html#1"&gt;ortac-0.8 Domains を使った仕様駆動テスト&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="https://ocaml.jp/cwn-ja/2026.09.22.html#2"&gt;静的リンクに関するブログ記事&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="https://ocaml.jp/cwn-ja/2026.09.22.html#3"&gt;opam 2.6.0 がリリースされました！&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="https://ocaml.jp/cwn-ja/2026.09.22.html#4"&gt;Uucd、Uucp、Uunf、Uuseg の Unicode 18.0.0 対応アップデート&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="https://ocaml.jp/cwn-ja/2026.09.22.html#5"&gt;ozstd 0.1&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="https://ocaml.jp/cwn-ja/2026.09.22.html#6"&gt;rtree 0.3.0&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="https://ocaml.jp/cwn-ja/2026.09.22.html#7"&gt;opam-monore 0.5.0&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="https://ocaml.jp/cwn-ja/2026.09.22.html#8"&gt;boulodrome：証明アシスタントとしての LLM&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="https://ocaml.jp/cwn-ja/2026.09.22.html#9"&gt;リロケータブル OCaml を使った Dk ビルド&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="https://ocaml.jp/cwn-ja/2026.09.22.html#10"&gt;VS Code から直接 OCaml ファイルを実行する&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="https://ocaml.jp/cwn-ja/2026.09.22.html#11"&gt;melange-json が jsonkit になりました&lt;/a&gt;&lt;/li&gt;&lt;/ol&gt;</description>
-</item>
-<item>
-  <title>OCaml Weekly News (2026年9月15日版）</title>
-  <pubDate>Tue, 15 Sep 2026 12:00:00 GMT</pubDate>
-  <link>https://ocaml.jp/cwn-ja/2026.09.15.html</link>
-  <guid>https://ocaml.jp/cwn-ja/2026.09.15.html</guid>
-  <description>&lt;ol&gt;&lt;li&gt;&lt;a href="https://ocaml.jp/cwn-ja/2026.09.15.html#1"&gt;opam 2.6.0~alpha1&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="https://ocaml.jp/cwn-ja/2026.09.15.html#2"&gt;tiny_httpd 0.22&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="https://ocaml.jp/cwn-ja/2026.09.15.html#3"&gt;Owebview 0.1 — OCaml からネイティブデスクトップウィンドウに Web UI を表示&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="https://ocaml.jp/cwn-ja/2026.09.15.html#4"&gt;OSEC-2026-18: Marshal の整数オーバーフローによるヒープ外読み取り&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="https://ocaml.jp/cwn-ja/2026.09.15.html#5"&gt;OSEC-2026-19: JOSE における RSA 署名検証の欠如&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="https://ocaml.jp/cwn-ja/2026.09.15.html#6"&gt;OSEC-2026-20: Cstruct のインデックスバグによるフィルタ出力の破損と逆方向パース結果の誤り&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="https://ocaml.jp/cwn-ja/2026.09.15.html#7"&gt;VSCode での Dune パッケージ管理サポート&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="https://ocaml.jp/cwn-ja/2026.09.15.html#8"&gt;Liquidsoap 2.5.x: OCaml 5.x 並行処理の実践的な研究&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="https://ocaml.jp/cwn-ja/2026.09.15.html#9"&gt;OCaml 公開セキュリティミーティング&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="https://ocaml.jp/cwn-ja/2026.09.15.html#10"&gt;dead_code_analyzer 1.2.1 および 1.3.0&lt;/a&gt;&lt;/li&gt;&lt;/ol&gt;</description>
-</item>
-<item>
-  <title>OCaml Weekly News (2026年9月8日版）</title>
-  <pubDate>Tue, 08 Sep 2026 12:00:00 GMT</pubDate>
-  <link>https://ocaml.jp/cwn-ja/2026.09.08.html</link>
-  <guid>https://ocaml.jp/cwn-ja/2026.09.08.html</guid>
-  <description>&lt;ol&gt;&lt;li&gt;&lt;a href="https://ocaml.jp/cwn-ja/2026.09.08.html#1"&gt;OCaml コンパイラバックエンドでの取り組み&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="https://ocaml.jp/cwn-ja/2026.09.08.html#2"&gt;forcamla 0.4.0 - シンプルな Functional Reactive Programming&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="https://ocaml.jp/cwn-ja/2026.09.08.html#3"&gt;Typegist 0.0.0&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="https://ocaml.jp/cwn-ja/2026.09.08.html#4"&gt;依存型なしでの依存 if 式&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="https://ocaml.jp/cwn-ja/2026.09.08.html#5"&gt;Caps 0.1.0、OCaml 向けケイパビリティ型システムおよびライブラリ&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="https://ocaml.jp/cwn-ja/2026.09.08.html#6"&gt;bstr、slice、bin（bigstring、バイナリフォーマット向けエンコーダとデコーダ）&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="https://ocaml.jp/cwn-ja/2026.09.08.html#7"&gt;OCaml 5.5.1 リリース&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="https://ocaml.jp/cwn-ja/2026.09.08.html#8"&gt;Slipshow!&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="https://ocaml.jp/cwn-ja/2026.09.08.html#9"&gt;ocp-indent 1.10.0&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="https://ocaml.jp/cwn-ja/2026.09.08.html#10"&gt;Intel ISA 仕様のインタープリタ/コンパイラが OCaml で書かれている&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="https://ocaml.jp/cwn-ja/2026.09.08.html#11"&gt;TyXML 5.0.0&lt;/a&gt;&lt;/li&gt;&lt;/ol&gt;</description>
-</item>
-<item>
-  <title>OCaml Weekly News (2026年9月1日版）</title>
-  <pubDate>Tue, 01 Sep 2026 12:00:00 GMT</pubDate>
-  <link>https://ocaml.jp/cwn-ja/2026.09.01.html</link>
-  <guid>https://ocaml.jp/cwn-ja/2026.09.01.html</guid>
-  <description>&lt;ol&gt;&lt;li&gt;&lt;a href="https://ocaml.jp/cwn-ja/2026.09.01.html#1"&gt;Unhandled: OCaml 5 における未処理エフェクトの静的チェッカーと、ある否定的な結果について&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="https://ocaml.jp/cwn-ja/2026.09.01.html#2"&gt;mirage-crypto* リリースシリーズについて&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="https://ocaml.jp/cwn-ja/2026.09.01.html#3"&gt;Rpmfile 1.0.0 と Bytream 0.2&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="https://ocaml.jp/cwn-ja/2026.09.01.html#4"&gt;oxbow: Wayland コンポジター River 向けの動的タイリングウィンドウマネージャー&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="https://ocaml.jp/cwn-ja/2026.09.01.html#5"&gt;cdp 0.1.0 - OCaml 向けの型付き Chrome DevTools Protocol ライブラリ&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="https://ocaml.jp/cwn-ja/2026.09.01.html#6"&gt;Hardcaml ネットワーキングライブラリ - おもちゃプロジェクト&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="https://ocaml.jp/cwn-ja/2026.09.01.html#7"&gt;FUN OCaml 2027 バンガロール開催（1月25〜26日）- トークとワークショップの提案を9月30日まで受付中&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="https://ocaml.jp/cwn-ja/2026.09.01.html#8"&gt;ease-caml - OCaml 向けのイージングライブラリ&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="https://ocaml.jp/cwn-ja/2026.09.01.html#9"&gt;opam 2.6.0~alpha1&lt;/a&gt;&lt;/li&gt;&lt;/ol&gt;</description>
 </item>
 </channel>
 </rss>
