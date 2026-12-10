@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<item>
+  <title>OCaml Weekly News (2026年11月10日版）</title>
+  <pubDate>Tue, 10 Nov 2026 12:00:00 GMT</pubDate>
+  <link>https://ocaml.jp/cwn-ja/2026.11.10.html</link>
+  <guid>https://ocaml.jp/cwn-ja/2026.11.10.html</guid>
+  <description>&lt;ol&gt;&lt;li&gt;&lt;a href="https://ocaml.jp/cwn-ja/2026.11.10.html#1"&gt;neocaml 0.11&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="https://ocaml.jp/cwn-ja/2026.11.10.html#2"&gt;OSEC-2026-30: OCaml ランタイム「参照中のエフェメロンデータが解放される」&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="https://ocaml.jp/cwn-ja/2026.11.10.html#3"&gt;OSEC-2026-28: github.com/ocaml/ocaml.org: ~/conferences/ocaml/**~ におけるパストラバーサルによる未認証の任意ファイル読み取り&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="https://ocaml.jp/cwn-ja/2026.11.10.html#4"&gt;OCaml 4.14.5 リリース&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="https://ocaml.jp/cwn-ja/2026.11.10.html#5"&gt;rocq-typescript-extraction（実験的）: Rocq の定義を TypeScript ES モジュールとして抽出する&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="https://ocaml.jp/cwn-ja/2026.11.10.html#6"&gt;カバレッジツール Bisect_ppx が ocaml-ppx へ移管&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="https://ocaml.jp/cwn-ja/2026.11.10.html#7"&gt;ブログ記事：AST から CST へ&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="https://ocaml.jp/cwn-ja/2026.11.10.html#8"&gt;OCamlPro にて Senior OCaml エンジニア / テックリード募集 – Elpe オープンソースツール（SuperSafe プロジェクト）&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="https://ocaml.jp/cwn-ja/2026.11.10.html#9"&gt;Alcotest 1.10 および dune-release 2.3 リリース&lt;/a&gt;&lt;/li&gt;&lt;/ol&gt;</description>
+</item>

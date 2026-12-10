@@ -514,7 +514,87 @@
         --eval "(princ (org-export-as 'html))" --kill))))
 
 (rule
- (deps 2026.03.31.html 2026.04.07.html 2026.04.14.html 2026.04.21.html 2026.04.28.html 2026.05.05.html 2026.05.12.html 2026.05.19.html 2026.05.26.html 2026.06.02.html 2026.06.09.html 2026.06.16.html 2026.06.23.html 2026.06.30.html 2026.07.07.html 2026.07.14.html 2026.07.21.html 2026.07.28.html 2026.08.04.html 2026.08.11.html 2026.08.18.html 2026.08.25.html 2026.09.01.html 2026.09.08.html 2026.09.15.html 2026.09.22.html 2026.09.29.html 2026.10.06.html 2026.10.13.html 2026.10.20.html 2026.10.27.html 2026.11.03.html)
+ (deps 2026.11.10.xml)
+ (targets 2026.11.10.org 2026.11.10.rss)
+ (mode promote)
+ (action
+  (run %{exe:../bin/cwn_ja.exe} convert -japanese %{dep:2026.11.10.xml})))
+
+(rule
+ (deps 2026.11.10.org ../scripts/org-export.el)
+ (target 2026.11.10.html)
+ (mode promote)
+ (action
+  (with-stdout-to %{target}
+   (run emacs --batch -l ../scripts/org-export.el --visit %{dep:2026.11.10.org}
+        --eval "(princ (org-export-as 'html))" --kill))))
+
+(rule
+ (deps 2026.11.17.xml)
+ (targets 2026.11.17.org 2026.11.17.rss)
+ (mode promote)
+ (action
+  (run %{exe:../bin/cwn_ja.exe} convert -japanese %{dep:2026.11.17.xml})))
+
+(rule
+ (deps 2026.11.17.org ../scripts/org-export.el)
+ (target 2026.11.17.html)
+ (mode promote)
+ (action
+  (with-stdout-to %{target}
+   (run emacs --batch -l ../scripts/org-export.el --visit %{dep:2026.11.17.org}
+        --eval "(princ (org-export-as 'html))" --kill))))
+
+(rule
+ (deps 2026.11.24.xml)
+ (targets 2026.11.24.org 2026.11.24.rss)
+ (mode promote)
+ (action
+  (run %{exe:../bin/cwn_ja.exe} convert -japanese %{dep:2026.11.24.xml})))
+
+(rule
+ (deps 2026.11.24.org ../scripts/org-export.el)
+ (target 2026.11.24.html)
+ (mode promote)
+ (action
+  (with-stdout-to %{target}
+   (run emacs --batch -l ../scripts/org-export.el --visit %{dep:2026.11.24.org}
+        --eval "(princ (org-export-as 'html))" --kill))))
+
+(rule
+ (deps 2026.12.01.xml)
+ (targets 2026.12.01.org 2026.12.01.rss)
+ (mode promote)
+ (action
+  (run %{exe:../bin/cwn_ja.exe} convert -japanese %{dep:2026.12.01.xml})))
+
+(rule
+ (deps 2026.12.01.org ../scripts/org-export.el)
+ (target 2026.12.01.html)
+ (mode promote)
+ (action
+  (with-stdout-to %{target}
+   (run emacs --batch -l ../scripts/org-export.el --visit %{dep:2026.12.01.org}
+        --eval "(princ (org-export-as 'html))" --kill))))
+
+(rule
+ (deps 2026.12.08.xml)
+ (targets 2026.12.08.org 2026.12.08.rss)
+ (mode promote)
+ (action
+  (run %{exe:../bin/cwn_ja.exe} convert -japanese %{dep:2026.12.08.xml})))
+
+(rule
+ (deps 2026.12.08.org ../scripts/org-export.el)
+ (target 2026.12.08.html)
+ (mode promote)
+ (action
+  (with-stdout-to %{target}
+   (run emacs --batch -l ../scripts/org-export.el --visit %{dep:2026.12.08.org}
+        --eval "(princ (org-export-as 'html))" --kill))))
+
+(rule
+ (deps 2026.03.31.html 2026.04.07.html 2026.04.14.html 2026.04.21.html 2026.04.28.html 2026.05.05.html 2026.05.12.html 2026.05.19.html 2026.05.26.html 2026.06.02.html 2026.06.09.html 2026.06.16.html 2026.06.23.html 2026.06.30.html 2026.07.07.html 2026.07.14.html 2026.07.21.html 2026.07.28.html 2026.08.04.html 2026.08.11.html 2026.08.18.html 2026.08.25.html 2026.09.01.html 2026.09.08.html 2026.09.15.html 2026.09.22.html 2026.09.29.html 2026.10.06.html 2026.10.13.html 2026.10.20.html 2026.10.27.html 2026.11.03.html 2026.11.10.html 2026.11.17.html 2026.11.24.html 2026.12.01.html 2026.12.08.html)
  (target index.html)
  (mode promote)
  (action
@@ -522,7 +602,7 @@
    (run %{exe:../bin/cwn_ja.exe} gen-index))))
 
 (rule
- (deps 2026.03.31.rss 2026.04.07.rss 2026.04.14.rss 2026.04.21.rss 2026.04.28.rss 2026.05.05.rss 2026.05.12.rss 2026.05.19.rss 2026.05.26.rss 2026.06.02.rss 2026.06.09.rss 2026.06.16.rss 2026.06.23.rss 2026.06.30.rss 2026.07.07.rss 2026.07.14.rss 2026.07.21.rss 2026.07.28.rss 2026.08.04.rss 2026.08.11.rss 2026.08.18.rss 2026.08.25.rss 2026.09.01.rss 2026.09.08.rss 2026.09.15.rss 2026.09.22.rss 2026.09.29.rss 2026.10.06.rss 2026.10.13.rss 2026.10.20.rss 2026.10.27.rss 2026.11.03.rss)
+ (deps 2026.03.31.rss 2026.04.07.rss 2026.04.14.rss 2026.04.21.rss 2026.04.28.rss 2026.05.05.rss 2026.05.12.rss 2026.05.19.rss 2026.05.26.rss 2026.06.02.rss 2026.06.09.rss 2026.06.16.rss 2026.06.23.rss 2026.06.30.rss 2026.07.07.rss 2026.07.14.rss 2026.07.21.rss 2026.07.28.rss 2026.08.04.rss 2026.08.11.rss 2026.08.18.rss 2026.08.25.rss 2026.09.01.rss 2026.09.08.rss 2026.09.15.rss 2026.09.22.rss 2026.09.29.rss 2026.10.06.rss 2026.10.13.rss 2026.10.20.rss 2026.10.27.rss 2026.11.03.rss 2026.11.10.rss 2026.11.17.rss 2026.11.24.rss 2026.12.01.rss 2026.12.08.rss)
  (target cwn.rss)
  (mode promote)
  (action
@@ -531,4 +611,4 @@
 
 (alias
  (name default)
- (deps 2026.03.31.html 2026.04.07.html 2026.04.14.html 2026.04.21.html 2026.04.28.html 2026.05.05.html 2026.05.12.html 2026.05.19.html 2026.05.26.html 2026.06.02.html 2026.06.09.html 2026.06.16.html 2026.06.23.html 2026.06.30.html 2026.07.07.html 2026.07.14.html 2026.07.21.html 2026.07.28.html 2026.08.04.html 2026.08.11.html 2026.08.18.html 2026.08.25.html 2026.09.01.html 2026.09.08.html 2026.09.15.html 2026.09.22.html 2026.09.29.html 2026.10.06.html 2026.10.13.html 2026.10.20.html 2026.10.27.html 2026.11.03.html index.html cwn.rss))
+ (deps 2026.03.31.html 2026.04.07.html 2026.04.14.html 2026.04.21.html 2026.04.28.html 2026.05.05.html 2026.05.12.html 2026.05.19.html 2026.05.26.html 2026.06.02.html 2026.06.09.html 2026.06.16.html 2026.06.23.html 2026.06.30.html 2026.07.07.html 2026.07.14.html 2026.07.21.html 2026.07.28.html 2026.08.04.html 2026.08.11.html 2026.08.18.html 2026.08.25.html 2026.09.01.html 2026.09.08.html 2026.09.15.html 2026.09.22.html 2026.09.29.html 2026.10.06.html 2026.10.13.html 2026.10.20.html 2026.10.27.html 2026.11.03.html 2026.11.10.html 2026.11.17.html 2026.11.24.html 2026.12.01.html 2026.12.08.html index.html cwn.rss))
