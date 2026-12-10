@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<item>
+  <title>OCaml Weekly News (2026年11月24日版）</title>
+  <pubDate>Tue, 24 Nov 2026 12:00:00 GMT</pubDate>
+  <link>https://ocaml.jp/cwn-ja/2026.11.24.html</link>
+  <guid>https://ocaml.jp/cwn-ja/2026.11.24.html</guid>
+  <description>&lt;ol&gt;&lt;li&gt;&lt;a href="https://ocaml.jp/cwn-ja/2026.11.24.html#1"&gt;console: OCaml の CLI ツールを美しく見せる！&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="https://ocaml.jp/cwn-ja/2026.11.24.html#2"&gt;ocaml-emcc 1.0: OCaml プログラムとその C スタブを WebAssembly へ&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="https://ocaml.jp/cwn-ja/2026.11.24.html#3"&gt;ochre: OCaml 向けシンタックスハイライター&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="https://ocaml.jp/cwn-ja/2026.11.24.html#4"&gt;Alice の最初のリリースを発表：革新的な OCaml ビルドシステム&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="https://ocaml.jp/cwn-ja/2026.11.24.html#5"&gt;opam-repository: 新しい PR チェック ~opam-review~&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="https://ocaml.jp/cwn-ja/2026.11.24.html#6"&gt;hermetic, eio-chaos, eio-fs, eio-net: Eio の capability をストレステストに活用する&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="https://ocaml.jp/cwn-ja/2026.11.24.html#7"&gt;OUPS ミートアップ 2026年12月&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="https://ocaml.jp/cwn-ja/2026.11.24.html#8"&gt;merge-fmt 0.5.1: コードフォーマッターでマージコンフリクトを解消する&lt;/a&gt;&lt;/li&gt;&lt;/ol&gt;</description>
+</item>
