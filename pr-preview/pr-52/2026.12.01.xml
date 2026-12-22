@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<cwn>
+  <cwn_head>
+    <cwn_date>2026.12.01</cwn_date>
+    <cwn_prev>2026.11.24</cwn_prev>
+    <cwn_next>2026.12.08</cwn_next>
+    <cwn_date_text>2026年11月24日から12月1日まで</cwn_date_text>
+  </cwn_head>
+  <cwn_body>
+    <cwn_entry>
+      <cwn_title>Parseff: OCaml 5 向けパーサーコンビネーターライブラリ</cwn_title>
+      <cwn_url>https://discuss.ocaml.org/t/ann-parseff-parser-combinator-library-for-ocaml-5/17914/35</cwn_url>
+      <cwn_who>このスレッドを継続して、David Sancho が発表しました</cwn_who>
+      <cwn_what>
+多数の機能を含む parseff v0.6.0 をリリースしました。 https://github.com/davesnx/parseff/releases/tag/0.6.0
+
+- エラーリカバリー機能を追加（recover、capture、cut、commit、list など）
+
+- プッシュ型およびストリーミングパース: `Push.parse` / `feed` / `finish`、値のストリーム向けに `Source.parse_each` と `Push.parse_each` も利用可能
+
+- `expression` と `precedence`、そしてバックトラック時に巻き戻す `Ref` による演算子優先順位のサポート
+
+エラーリカバリー API の使い方についてのガイドはこちらです: https://davesnx.github.io/parseff/guides/error-recovery/
+      </cwn_what>
+    </cwn_entry>
+    <cwn_entry>
+      <cwn_title>Eliom 13、Ocsigen Start 9、Ocsigen Toolkit 5</cwn_title>
+      <cwn_url>https://discuss.ocaml.org/t/ann-eliom-13-ocsigen-start-9-and-ocsigen-toolkit-5/18933</cwn_url>
+      <cwn_who>Vincent Balat が発表しました</cwn_who>
+      <cwn_what>
+皆さん、こんにちは。
+
+Eliom 13、Ocsigen Start 9、Ocsigen Toolkit 5 のリリースをお知らせできることを嬉しく思います。これらは OCaml でクライアント・サーバー型のウェブ・モバイルアプリケーションを構築するための、一体化されたモダンなスタックとして同時リリースされます。
+
+主な特徴:
+
+- 階層的なモジュール名（`Eliom.Service`、`Ot.Popup`、`Os.Session` など）と、旧名を維持する `-compat` パッケージ。
+- @julow による新しい `ocsigen-dune-rules` で生成された、よりシンプルなビルドシステムと書き直されたプロジェクトテンプレート。
+- `Marshal` の代わりに JSON として保存される永続データと、型付き API。
+- エラーページへの適切な HTTP ステータスコード。
+- セッショングループの徹底的な見直しと、60件以上のバグ修正。
+
+これは破壊的変更を含むメジャーリリースです。特に、Eliom 12 の永続データ（セッション、永続参照）はアップグレード時にリセットされます。アプリケーションを移行する前に、必ず投稿のアップグレードセクションをお読みください。
+
+すべてのドキュメントは [ocaml.org](http://ocaml.org) および [ocsigen.org](http://ocsigen.org) で公開されています。新しい `ocsigen` opam パッケージはスタック全体をインストールし、[ocaml.org](http://ocaml.org) 上のドキュメントがチュートリアルとなっています:
+
+#+begin_example
+opam install ocsigen
+#+end_example
+
+完全なアナウンス: https://ocsigen.org/blog/posts/eliom-13-ocsigen-start-9-ocsigen-toolkit-5.html
+
+フィードバックやバグ報告は GitHub にてお待ちしております: https://github.com/ocsigen
+      </cwn_what>
+    </cwn_entry>
+    <cwn_entry>
+      <cwn_title>OCaml 5.6.0 の最初のアルファリリース</cwn_title>
+      <cwn_url>https://discuss.ocaml.org/t/first-alpha-release-of-ocaml-5-6-0/18948</cwn_url>
+      <cwn_who>octachron が発表しました</cwn_who>
+      <cwn_what>
+OCaml 5.5.0 のリリースから5ヶ月が経過し、OCaml の将来バージョン 5.6.0 に向けた新機能のセットが凍結されました。これにより、OCaml 5.6.0 の最初のアルファリリースをお知らせできることを嬉しく思います。
+
+このアルファバージョンは、バグハンティングと opam エコシステムの修正作業に早期から参加していただけるよう用意されています（インストール手順については以下を参照してください）。リリースプロセスの詳細については https://github.com/ocaml/ocaml/blob/trunk/release-info/introduction.md をご覧ください。
+
+この最初のアルファリリースでは、主要な開発者ツールがすでに利用可能となっているため、これまでの多くのアルファリリースよりもテストが容易です。また、12月中旬には最初のベータリリースが続く見込みです。
+
+ただし、OCaml 5.6.0 では型チェッカーに重要な内部変更が加えられており、これにより発生したパフォーマンスのバグが過去数ヶ月で修正されてきました。そのため、コンパイラのパフォーマンスに関する問題の報告を特に歓迎しています。
+
+エコシステムの安定化の進捗は、5.6.0 に向けた opam 準備状況の[メタissue](https://github.com/ocaml/opam-repository/issues/31359)で追跡されています。
+
+また、アルファ版の opam リポジトリも利用可能です:
+
+#+begin_example
+  opam repo add alpha git+https://github.com/kit-ty-kate/opam-alpha-repository.git
+#+end_example
+
+このリポジトリには、OCaml 5.6.0 向けに更新中の opam パッケージのアルファリリースが含まれています。
+
+正式リリースは 2027年1月を予定しています。詳細は[暫定カレンダー](https://github.com/ocaml/ocaml/blob/trunk/release-info/calendar.md)をご覧ください。
+
+バグを発見された場合は、OCaml の[issue tracker](https://github.com/ocaml/ocaml/issues)にご報告ください。
+
+新機能とバグ修正の最新リストは [5.6.0 changelog](https://github.com/ocaml/ocaml/blob/5.6/Changes) でご確認いただけます。
+
+Happy hacking,
+Florian Angeletti（OCaml チームを代表して）
+
+*** インストール手順
+
+ベースコンパイラは、opam 2.1 以降で次のコマンドを使用して opam switch としてインストールできます:
+
+#+begin_example
+opam update
+opam switch create 5.6.0~alpha1
+#+end_example
+
+アルファのソースコードは以下のアドレスでも入手可能です:
+
+- GitHub: https://github.com/ocaml/ocaml/archive/5.6.0-alpha1.tar.gz
+- Inria の OCaml アーカイブ: https://caml.inria.fr/pub/distrib/ocaml-5.6/ocaml-5.6.0\~alpha1.tar.gz
+
+*** コンパイラ設定の細かな調整
+
+コンパイラの設定を調整したい場合は、オプションバリアントに切り替えることができます:
+
+#+begin_example
+opam update
+opam switch create &lt;switch_name&gt; ocaml-variants.5.6.0~alpha1+options &lt;option_list&gt;
+#+end_example
+
+ここで `option_list` はスペース区切りの `ocaml-option-*` パッケージのリストです。たとえば、flambda と no-flat-float-array の switch を作成する場合:
+
+#+begin_example
+opam switch create 5.6.0~alpha1+flambda+nffa ocaml-variants.5.6.0~alpha1+options ocaml-option-flambda ocaml-option-no-flat-float-array
+#+end_example
+
+利用可能なすべてのオプションは `opam search ocaml-option` で一覧表示できます。
+      </cwn_what>
+    </cwn_entry>
+  </cwn_body>
+</cwn>
